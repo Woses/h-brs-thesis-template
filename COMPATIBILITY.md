@@ -41,12 +41,18 @@ A checked box records a completed test, not a general platform guarantee.
   during the initial refactor (before the vector cover was added).
 - [x] All 30 original tracked files preserved byte-for-byte in the archive.
 - [x] Offline configurator: 48 palette/size/department export combinations,
-  literal TeX escaping, invalid imports, real browser ZIP download and JSON
+  literal TeX escaping, invalid imports, real browser configuration download and JSON
   import, desktop/mobile screenshots, and mobile horizontal-overflow check.
 - [x] Four exported formatting/citation fixtures built with pdfLaTeX. The
   actual browser download and review preset were built after adapting glossary
   columns to configurable margins. Termes + author-year export also built
   with LuaLaTeX and XeLaTeX; no unresolved references or overfull boxes.
+- [x] Single-file export: replacing only `1.0.0.0_config/thesis-config.tex`
+  applies the actual browser download and all four fixture profiles. pdfLaTeX
+  builds passed; the author-year/Termes profile also passed LuaLaTeX and XeLaTeX.
+  The helper reads compiler/runner choices from this file without build.json.
+- [x] Larger preview tabs tested with keyboard navigation and on mobile;
+  the website header contains no university symbol. The cover logo remains.
 - [ ] MiKTeX: compile on an actual installation.
 - [ ] TeXstudio: verify Build & View and SyncTeX in the GUI.
 - [ ] Overleaf: upload later if desired and run a hosted build.
@@ -107,7 +113,7 @@ Use these boxes to record your own setup. They do not change configuration.
 - [ ] Select and install one TeX distribution: TeX Live or MiKTeX.
 - [ ] Ensure the selected distribution's executables are first on `PATH`.
 - [ ] Install the packages in `1.0.0.0_config/packages.tex` and Latin Modern fonts.
-- [ ] Select one engine in `build.json` or in the editor/Overleaf settings.
+- [ ] Select one engine in `thesis-config.tex` or in the editor/Overleaf settings.
 - [ ] Select latexmk (with Perl available) or the direct runner.
 - [ ] Run a complete build and inspect the PDF and log.
 - [ ] Verify the bibliography and all cross-references after editing content.

@@ -23,7 +23,7 @@ python3 8.0.0.0_tools/build_configurator.py
 ```
 
 Then open `7.0.0.0_configurator/dist/index.html` directly. No server is required
-for the interface, JSON import, or ZIP downloads. Configuration is processed
+for the interface, JSON import, or configuration downloads. Configuration is processed
 in browser memory; the page makes no network requests to external services
 and does not store settings in localStorage. Use **Save preset** to retain them.
 
@@ -40,27 +40,29 @@ and does not store settings in localStorage. Use **Save preset** to retain them.
   bibliography; BibTeX with natbib. These do not imply APA/IEEE compliance.
 - pdfLaTeX/LuaLaTeX/XeLaTeX and latexmk/direct helper selection.
 
-**Download configuration** creates a ZIP containing:
+**Download .tex file** saves `thesis-config.tex`. Replace exactly this file:
 
 ```text
-1.0.0.0_config/options.tex
-1.0.0.0_config/metadata.tex
-1.0.0.0_config/style.tex
-1.0.0.0_config/build.json
-thesis-setup.json
-SETUP-README.txt
+1.0.0.0_config/thesis-config.tex
 ```
 
-Extract it over the root of this updated thesis project and replace those four
-configuration files. The ZIP is a settings overlay, not a full thesis project.
-The configurator does not overwrite your project automatically. Keep a copy
-of your existing configuration if you want to return to it. The JSON file can
-be imported to resume editing. User text is escaped as literal LaTeX text.
+It contains the complete settings: typography, page layout, citations, cover,
+section switches, thesis details, department, and the Python helper's compiler
+and runner. The template applies its sections at the correct preamble stages;
+no other file needs replacing for subsequent configuration changes.
+
+**One-time migration:** if you use the earlier four-file ZIP export, update the
+thesis template first. The new template includes the loader changes in
+`options.tex`, `style.tex`, and `metadata.tex`, plus an updated Python helper.
+Once updated, replacing `thesis-config.tex` is sufficient. `Save preset` and
+`Import settings` still use JSON to resume editing in the configurator.
+User text in the downloaded LaTeX file is escaped literally.
 
 Compile with `python3 8.0.0.0_tools/build.py`. For Overleaf or TeXstudio, use
-`main.tex` and select the engine in the editor; `build.json` controls only the
-Python helper. Full-document cover alternative entry points explicitly override
-the palette or circle size, so use `main.tex` to apply all downloaded settings.
+`main.tex` and select the engine in the editor. The helper reads its build
+choices from `thesis-config.tex`; command-line flags override them.
+Full-document cover alternative entry points explicitly override the palette
+or circle size, so use `main.tex` to apply all downloaded settings.
 
 ## Preview limits
 
@@ -98,7 +100,7 @@ document root. See GitHub's
 [official Pages instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
 
 The site's default settings are a snapshot of the local project at build time,
-including the metadata in `metadata.tex`. Review those defaults before hosting.
+including the metadata in `thesis-config.tex`. Review those defaults before hosting.
 Edits made by a visitor stay in that visitor's browser until downloaded.
 After changing project defaults, rerun the site builder to refresh the snapshot.
 This site also displays the H-BRS logo; academic-cover permission alone does
@@ -113,9 +115,10 @@ python3 8.0.0.0_tools/verify_configurator_exports.py
 ```
 
 Core checks cover 48 palette/size/department combinations, invalid settings,
-TeX escaping, and ZIP fixtures. Export checks compile isolated thesis copies
+TeX escaping, and single-configuration fixtures. Export checks compile isolated thesis copies
 and check references and horizontal overflow. `--profiles review browser`
-checks a review preset and the actual browser download after browser QA.
+checks a review preset and applies only the actual downloaded `.tex` file
+after browser QA.
 `--profiles authorYear --engines lualatex xelatex` checks Unicode engines.
 
 Optional browser QA uses installed Chromium and Python's `websocket-client`:
@@ -125,5 +128,6 @@ python3 8.0.0.0_tools/test_configurator_browser.py
 ```
 
 It uses an isolated browser profile, tests controls/download/import/file views
-and mobile overflow, and saves screenshots in `9.0.0.0_output/`. A restricted
+and mobile overflow, single-file downloads, large keyboard-accessible tabs,
+and absence of the header logo, and saves screenshots in `9.0.0.0_output/`. A restricted
 execution sandbox may need to allow Chromium and the LuaLaTeX font cache.

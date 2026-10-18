@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -75,7 +76,16 @@ def main():
     parser.add_argument('--rebuild', action='store_true', help='Force latexmk to rerun after a failed build')
     args = parser.parse_args()
     try:
-        config = json.loads((ROOT / '1.0.0.0_config/build.json').read_text(encoding='utf-8'))
+        unified = ROOT / '1.0.0.0_config/thesis-config.tex'
+        if unified.exists():
+            config = {}
+            source = unified.read_text(encoding='utf-8')
+            for key, command in [('engine', 'ThesisBuildEngine'), ('runner', 'ThesisBuildRunner')]:
+                match = re.search(r'\\newcommand\{\\' + command + r'\}\{([^{}]+)\}', source)
+                if match:
+                    config[key] = match.group(1)
+        else:
+            config = json.loads((ROOT / '1.0.0.0_config/build.json').read_text(encoding='utf-8'))
         engine = args.engine or config['engine']
         runner = args.runner or config['runner']
         if engine not in ENGINES or runner not in ('latexmk', 'direct'):

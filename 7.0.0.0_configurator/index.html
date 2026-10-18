@@ -9,8 +9,8 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#"><span class="brand-symbol" aria-hidden="true"><i></i><i></i></span><span>THESIS <b>SETUP STUDIO</b><small>H-BRS · LaTeX workspace</small></span></a>
-    <div class="header-actions"><span class="local-badge"><i></i> Runs in your browser</span><button id="download" class="primary">Download configuration <span aria-hidden="true">↗</span></button></div>
+    <a class="brand" href="#"><span>THESIS <b>SETUP STUDIO</b><small>LaTeX configuration workspace</small></span></a>
+    <div class="header-actions"><span class="local-badge"><i></i> Runs in your browser</span><button id="download" class="primary">Download .tex file <span aria-hidden="true">↓</span></button></div>
   </header>
   <main class="workspace">
     <section class="editor" aria-labelledby="editor-heading">
@@ -33,14 +33,14 @@
         <details><summary><span class="step">05</span><span>Citations & build<small>References and compiler</small></span></summary><div class="section-content" id="build-fields"></div></details>
       </form>
       <div id="status" class="status" role="status" aria-live="polite">Ready. Your files stay in this browser until you download them.</div>
-      <div class="export-info"><strong>One ZIP. Four configuration files.</strong><p>Extract it into your existing thesis project and replace the files inside <code>1.0.0.0_config/</code>. Your chapters and images remain in your project.</p><p>Starting fresh? <a href="https://github.com/Woses/latex_Thesis_AnNa">Get the thesis template on GitHub ↗</a></p></div>
+      <div class="export-info"><strong>One download. One file to replace.</strong><p>Download <code>thesis-config.tex</code> and replace the file with that name inside <code>1.0.0.0_config/</code>. Then compile <code>main.tex</code>.</p><p>Includes your cover, thesis details, document options, formatting, citations, and build settings.</p><p>Using the earlier ZIP-based template? Update the template once to enable single-file configuration. <a href="https://github.com/Woses/latex_Thesis_AnNa">Get the updated template ↗</a></p></div>
     </section>
     <section class="preview-panel" aria-labelledby="preview-heading">
-      <div class="preview-toolbar"><div><span class="eyebrow">LIVE PREVIEW</span><h2 id="preview-heading">Your next first impression.</h2></div><div class="preview-tabs" role="group" aria-label="Preview type"><button data-view="cover" class="active" aria-pressed="true">Cover</button><button data-view="body" aria-pressed="false">Text & citations</button><button data-view="files" aria-pressed="false">Files</button></div></div>
+      <div class="preview-toolbar"><div><span class="eyebrow">LIVE PREVIEW</span><h2 id="preview-heading">Your next first impression.</h2></div><div class="preview-tabs" role="tablist" aria-label="Choose a preview"><button id="tab-cover" role="tab" aria-controls="cover-stage" data-view="cover" class="active" aria-selected="true" tabindex="0"><span>01</span> Cover</button><button id="tab-body" role="tab" aria-controls="body-stage" data-view="body" aria-selected="false" tabindex="-1"><span>02</span> Text & citations</button><button id="tab-files" role="tab" aria-controls="files-stage" data-view="files" aria-selected="false" tabindex="-1"><span>03</span> Configuration</button></div></div>
       <div class="preview-meta"><span id="preview-label">A4 · Cover</span><span id="selection-label"></span></div>
-      <div id="cover-stage" class="paper-stage"><svg id="cover" class="cover-paper" viewBox="0 0 210 297" role="img" aria-label="Live thesis cover preview"></svg></div>
-      <div id="body-stage" class="paper-stage" hidden><article id="body-paper" class="body-paper"><header>1 &nbsp; Introduction <span>1</span></header><h2>1 &nbsp; Introduction</h2><p id="sample-one"></p><p id="sample-two"></p><h3>1.1 &nbsp; Research objectives</h3><p>The purpose of this study is to understand how material properties influence the reliability of microelectronic connections. The methods and assumptions are reported in sufficient detail to support reproducibility.</p><h3>References</h3><p id="sample-reference"></p></article></div>
-      <div id="files-stage" class="files-stage" hidden><label for="file-select">Generated file</label><select id="file-select"></select><pre id="file-content" tabindex="0"></pre><p class="hint">This is the exact text included in your ZIP download.</p></div>
+      <div id="cover-stage" class="paper-stage" role="tabpanel" aria-labelledby="tab-cover"><svg id="cover" class="cover-paper" viewBox="0 0 210 297" role="img" aria-label="Live thesis cover preview"></svg></div>
+      <div id="body-stage" class="paper-stage" role="tabpanel" aria-labelledby="tab-body" hidden><article id="body-paper" class="body-paper"><header>1 &nbsp; Introduction <span>1</span></header><h2>1 &nbsp; Introduction</h2><p id="sample-one"></p><p id="sample-two"></p><h3>1.1 &nbsp; Research objectives</h3><p>The purpose of this study is to understand how material properties influence the reliability of microelectronic connections. The methods and assumptions are reported in sufficient detail to support reproducibility.</p><h3>References</h3><p id="sample-reference"></p></article></div>
+      <div id="files-stage" class="files-stage" role="tabpanel" aria-labelledby="tab-files" hidden><label for="file-select">Generated file</label><select id="file-select"></select><pre id="file-content" tabindex="0"></pre><p class="hint">The .tex file contains all your settings. The JSON preset is available separately with “Save preset”.</p></div>
       <div class="preview-note"><span aria-hidden="true">↳</span><p><strong>A useful preview, not a LaTeX compilation.</strong> Browser fonts and line breaks can differ. Build <code>main.tex</code> to check the final PDF.</p></div>
       <footer class="preview-footer"><span>OFFLINE BY DESIGN</span><p>No account. No uploads. No external fonts.</p></footer>
     </section>

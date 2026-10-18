@@ -1,6 +1,6 @@
 % !TeX root = ../main.tex
 % English department names from https://www.h-brs.de/en/hochschule.
-% Choose one key with \UseDepartment{...} in metadata.tex.
+% Choose one key with \UseDepartment{...} in thesis-config.tex.
 \newif\ifShowDepartment
 \newcommand{\ThesisDepartment}{}
 \newcommand{\ThesisDepartmentHeading}{}
@@ -16,7 +16,7 @@
 \newcommand{\UseDepartment}[1]{%
     \@ifundefined{thesisdepartment@#1}{%
         \PackageError{thesis}{Unknown department '#1'}%
-            {Choose a department key listed in metadata.tex.}%
+            {Choose a department key listed in thesis-config.tex.}%
     }{\csname thesisdepartment@#1\endcsname}%
 }
 \@namedef{thesisdepartment@none}{%
