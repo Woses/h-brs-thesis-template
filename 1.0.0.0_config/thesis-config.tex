@@ -4,11 +4,21 @@
 
 % 1. Fonts, page layout, and citations (before the document class).
 \newcommand{\ConfigureThesisStyle}{%
+% Interface/document language: en or de. User-authored chapters need translation.
+\newcommand{\ThesisLanguage}{en}
+% Plain backgrounds: white, gray, cyan. Ink: auto, black, white.
+\newcommand{\ThesisPlainPaper}{white}
+\newcommand{\ThesisCoverInk}{auto}
+% Logo: auto, color (cyan/black), white, black, cyan-white.
+\newcommand{\ThesisLogoVariant}{auto}
 % Document formatting. The local configurator can generate this file.
 \newcommand{\ThesisBaseFontSize}{12pt}
-% Body font: latin-modern, sans, or termes. Mathematics keeps its existing font.
+% Body font: latin-modern, sans, termes, arial, times-new-roman, calibri.
+% Exact Microsoft fonts need LuaLaTeX/XeLaTeX and an installed font.
+% Portable substitutes: Heros / Termes / Carlito. Logo fonts stay independent.
 \newcommand{\ThesisFontPreset}{latin-modern}
 \newcommand{\ThesisLineSpacing}{1.5}
+% Ordered baseline multipliers: 1, 1.15, 1.25, 1.5, 1.75, 2.
 \newcommand{\ThesisMarginLeft}{25mm}
 \newcommand{\ThesisMarginRight}{25mm}
 \newcommand{\ThesisMarginTop}{25mm}

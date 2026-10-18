@@ -2,11 +2,8 @@
 % A4 thesis layout, independent of the selected compiler.
 \geometry{left=\ThesisMarginLeft,right=\ThesisMarginRight,
     top=\ThesisMarginTop,bottom=\ThesisMarginBottom,headheight=16pt}
-\ifdefstring{\ThesisLineSpacing}{1.5}{\onehalfspacing}{%
-    \ifdefstring{\ThesisLineSpacing}{2}{\doublespacing}{%
-        \setstretch{\ThesisLineSpacing}%
-    }%
-}
+% Use the same increasing multiplier for every choice, including intermediate values.
+\setstretch{\ThesisLineSpacing}
 \ifdefstring{\ThesisParagraphStyle}{spaced}{%
     \setlength{\parindent}{0pt}\setlength{\parskip}{0.5\baselineskip}%
 }{}

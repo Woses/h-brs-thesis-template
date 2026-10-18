@@ -57,6 +57,7 @@ def main():
         ('color', '#0ba1e2', '#000000'),
         ('black', '#000000', '#000000'),
         ('white', '#ffffff', '#ffffff'),
+        ('cyan-white', '#0ba1e2', '#ffffff'),
     ]:
         root = ET.Element(tag('svg'), {
             'width': '85mm', 'height': '21.675mm', 'viewBox': '72 90 200 51',

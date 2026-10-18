@@ -1,6 +1,6 @@
 # Compatibility and validation
 
-Checked locally on 2026-10-18, Linux, TeX Live 2025, latexmk 4.87.
+Checked locally on 2026-10-18 and 2026-10-19, Linux, TeX Live 2025, latexmk 4.87.
 A checked box records a completed test, not a general platform guarantee.
 
 ## Automated build results
@@ -13,7 +13,9 @@ A checked box records a completed test, not a general platform guarantee.
 | Overleaf | Not run | Not run | Not run |
 | TeXstudio GUI integration | Not run | Not run | Not run |
 
-- [x] Default document builds to a 19-page PDF with all three engines.
+- [x] Initial default document built to a 19-page PDF with all three engines
+  (2026-10-18). Updated default with consistent spacing multipliers builds to
+  20 pages under pdfLaTeX (2026-10-19).
 - [x] Bibliography and figure cross-reference resolve.
 - [x] Final latexmk logs have no LaTeX warnings, missing glyphs, or overfull boxes.
 - [x] Title page and example figure inspected in the pdfLaTeX PDF.
@@ -53,6 +55,16 @@ A checked box records a completed test, not a general platform guarantee.
   The helper reads compiler/runner choices from this file without build.json.
 - [x] Larger preview tabs tested with keyboard navigation and on mobile;
   the website header contains no university symbol. The cover logo remains.
+- [x] German template content/headings/cover/date compiled with Arial, Times
+  New Roman, and Calibri choices under pdfLaTeX, LuaLaTeX, and XeLaTeX. Original
+  Microsoft fonts confirmed embedded in Unicode PDFs; pdfLaTeX uses the documented
+  substitutes. Simulated missing originals passed with all three substitutes
+  under LuaLaTeX. No unresolved references or overfull horizontal boxes.
+- [x] `abbrvnat` preset: actual three-author citation renders `et al.` in PDF;
+  starred citation commands preserve the full list.
+- [x] Browser: DE/EN labels/example metadata, custom-text preservation, both
+  language downloads, all four logo colours, plain-gray background, six sorted
+  spacing choices, expanded lists/table/citation samples, desktop/mobile overflow.
 - [ ] MiKTeX: compile on an actual installation.
 - [ ] TeXstudio: verify Build & View and SyncTeX in the GUI.
 - [ ] Overleaf: upload later if desired and run a hosted build.
@@ -74,17 +86,25 @@ packages, and TeX-distributed Latin Modern font files. It does not load the lega
 German styles, PSTricks, psfrag, or EPS files. The EPS original is retained as a
 resource; use its existing PDF version if needed. Bibliography processing uses
 BibTeX and natbib, with `plain.bst` as the default. The configurator also offers
-`unsrt`, `abbrv`, and author-year `plainnat`; these are generic styles, not
+`unsrt`, `abbrv`, and author-year `plainnat`/`abbrvnat`; these are generic styles, not
 certified APA/IEEE implementations. The required `siunitx` interface is version 3 (`\qty`,
 `\qtyrange`, `\unit`).
 The cover additionally uses TikZ (the PGF package); the supplied reference PNG
 is not a build dependency. The optional `main-swapped.tex` entry point shares
 the thesis content and changes only the cover colour settings.
-The three PDFs in `2.0.0.0_content/figures/h-brs-logo/` are build dependencies
+The four PDFs in `2.0.0.0_content/figures/h-brs-logo/` are build dependencies
 when `ShowUniversityLogo` is enabled (the default). They contain vector paths
 with outlined lettering, no raster images, and no live fonts. The SVG files
 and generator are for editing/regeneration only; normal builds need no SVG
 conversion tool, Frutiger installation, or shell escape.
+
+German uses Babel's `ngerman` module. The optional Arial, Times New Roman,
+and Calibri presets require the installed original for exact output with
+LuaLaTeX/XeLaTeX; otherwise they use TeX Gyre Heros, TeX Gyre Termes, and Carlito.
+The same substitutes are always used with pdfLaTeX, with an explicit log warning.
+These font packages must be installed in the chosen distribution. Neither
+MiKTeX nor hosted Overleaf was tested for this update; font availability there
+must be checked in that environment.
 
 Overleaf, MiKTeX, and TeXstudio compatibility is an assessment of these source
 requirements and their documented workflows, **not an executed platform test**.
