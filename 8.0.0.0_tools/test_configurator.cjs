@@ -14,12 +14,13 @@ assert.throws(() => C.normalize({left:2}, defaults));
 assert.throws(() => C.normalize({title:''}, defaults));
 for (const palette of Object.keys(C.palettes)) for (const circles of ['small','large']) for(const department of Object.keys(C.departments)) {
   const files = C.files({...defaults,palette,circles,department, background:false,showNotes:false},data);
-  const options = files['1.0.0.0_config/options.tex'];
+  const options = files['1.0.0.0_config/thesis-config.tex'];
+  assert.equal(Object.keys(files).filter(name => name.endsWith('.tex')).length, 1);
   assert.equal((options.match(/^\\Use(?:White|Blue|GrayCircles|GrayBackground)Cover\b/gm)||[]).length,1);
   assert.equal((options.match(/^\\Use(?:Small|Large)CoverCircles\b/gm)||[]).length,1);
-  assert(options.trim().endsWith('\\ShowTitleBackgroundfalse'));
+  assert(options.includes('\\ShowTitleBackgroundfalse'));
   assert(options.includes('\\ShowTemplateNotesfalse'));
-  assert(files['1.0.0.0_config/metadata.tex'].includes('\\UseDepartment{'+department+'}'));
+  assert(files['1.0.0.0_config/thesis-config.tex'].includes('\\UseDepartment{'+department+'}'));
 }
 const fixtures = {
   default: defaults,
@@ -29,4 +30,4 @@ const fixtures = {
 };
 fs.mkdirSync('/tmp/thesis-config-fixtures',{recursive:true});
 for(const [name,state] of Object.entries(fixtures)) fs.writeFileSync('/tmp/thesis-config-fixtures/'+name+'.zip', C.zip(C.files(state,data)));
-console.log('Validated 48 cover/department combinations, TeX escaping, invalid imports, and four ZIP fixtures.');
+console.log('Validated 48 cover/department combinations, TeX escaping, invalid imports, and four single-config fixtures.');

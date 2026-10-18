@@ -31,9 +31,11 @@ For a visual setup with live cover preview, run:
 python3 8.0.0.0_tools/configure.py
 ```
 
-The local configurator lets you download a ZIP with the selected colours,
-department, circles, thesis details, optional sections, typography, margins,
-citations, and build settings. Extract the ZIP over this project to apply it.
+The local configurator downloads one `thesis-config.tex` file containing the
+selected cover, department, thesis details, sections, typography, margins,
+citations, and build defaults. Replace `1.0.0.0_config/thesis-config.tex` with
+the downloaded file, then compile `main.tex`. Users of the older ZIP-based
+version should update the template once before using this single-file format.
 You can also open `7.0.0.0_configurator/dist/index.html` directly after running
 `python3 8.0.0.0_tools/build_configurator.py`.
 See the [configurator guide](7.0.0.0_configurator/README.md) for offline use,
@@ -41,11 +43,10 @@ JSON presets, validation, and later GitHub Pages hosting.
 
 To configure the template manually:
 
-1. Edit `1.0.0.0_config/metadata.tex` (author, title, degree, institution, examiners, date).
+1. Edit `1.0.0.0_config/thesis-config.tex` (author, title, degree, institution, examiners, date).
 2. Edit the chapters and replace the example content.
-3. Set document options in `1.0.0.0_config/options.tex`.
-   Text fonts, base size, margins, paragraph layout, and citation settings
-   are in `1.0.0.0_config/style.tex`.
+3. In the same file, select cover/document options, fonts, margins, spacing,
+   citations, and build defaults. The labelled sections apply automatically.
 4. Build `main.tex` with one of the methods below.
 
 The active template, comments, and documentation are in English. The original
@@ -59,7 +60,7 @@ translation of the example; use your institution's required wording for submissi
 ## Select document features
 
 The following checklist reflects the defaults. **Editing Markdown checkboxes does
-not change the document.** Change `true` to `false` (or back) in `options.tex`:
+not change the document.** Change `true` to `false` (or back) in `thesis-config.tex`:
 
 - [x] Two-sided document: `\ThesisTwoSidedtrue`
 - [x] Template notes: `\ShowTemplateNotestrue` (disable before submission)
@@ -81,7 +82,7 @@ available in its source file. The main text always uses English.
 ### Department selection
 
 Choose exactly one `\UseDepartment{...}` line in the **DEPARTMENT SELECTION**
-section of `1.0.0.0_config/metadata.tex`:
+section of `1.0.0.0_config/thesis-config.tex`:
 
 | Key | English department name |
 | --- | --- |
@@ -122,7 +123,7 @@ Two grayscale variants are also available: light gray shapes on white, or white
 shapes on light gray. Both use black text without text backings.
 
 In the clearly marked **COVER SELECTION** section of
-`1.0.0.0_config/options.tex`, choose one command:
+`1.0.0.0_config/thesis-config.tex`, choose one command:
 
 ```tex
 \UseWhiteCover            % White background, blue circles, black text.
@@ -132,12 +133,12 @@ In the clearly marked **COVER SELECTION** section of
 ```
 
 Leave exactly one preset uncommented. Each command sets all cover colours
-together. Your selection in `options.tex` controls `main.tex`. Alternatively, use the
+together. Your selection in `thesis-config.tex` controls `main.tex`. Alternatively, use the
 preview entry points without changing the selected preset:
 
 | Entry point | Cover |
 | --- | --- |
-| `main.tex` | Preset selected in `options.tex` |
+| `main.tex` | Preset selected in `thesis-config.tex` |
 | `main-white.tex` | White background, blue shapes, black text |
 | `main-swapped.tex` | Blue background, white shapes and text |
 | `main-gray-circles.tex` | Light gray circles on white, black text |
@@ -162,17 +163,17 @@ The “In partial fulfilment…” line is lowered by 6 pt. The degree is 16 pt 
 sits 3 mm lower than its previous position. The full submission date appears
 under the author. First and second examiner details replace the standalone
 year at the foot, in 14 pt, with their top anchors 37 mm above the page bottom.
-Names and date come from `metadata.tex`.
+Names and date come from `thesis-config.tex`.
 These layout settings are in `1.0.0.0_config/cover.tex`.
 The fixed A4 layout follows the reference; check the cover after entering a long
-title or institution name. Cover text comes from `metadata.tex`, including
+title or institution name. Cover text comes from `thesis-config.tex`, including
 `\ThesisSubmissionDate`. Setting `\ShowTitleBackgroundfalse` gives a plain white cover
 when compiling `main.tex`.
 
 ### Circle size
 
 Select one command in the **COVER CIRCLE SIZE** section of
-`1.0.0.0_config/options.tex`, independently of the cover palette:
+`1.0.0.0_config/thesis-config.tex`, independently of the cover palette:
 
 ```tex
 % \UseLargeCoverCircles % Original: 93 mm outer radius.
@@ -224,8 +225,8 @@ The logo remains at the upper left and has no background rectangle. Its artwork
 and lettering scale together. No Frutiger installation, SVG converter, shell
 escape, or network access is needed to compile the thesis. The original JPG
 remains available as a reference but is no longer used by the cover.
-Set `\ShowUniversityLogofalse` in `options.tex` to restore the university name
-from `metadata.tex`.
+Set `\ShowUniversityLogofalse` in `thesis-config.tex` to restore the university name
+from `thesis-config.tex`.
 
 To regenerate the six vector assets from the archived guide:
 
@@ -280,18 +281,17 @@ availability and version commands only; a full build also checks packages, fonts
 images, citations, and cross-references. `--all` tries every supported compiler.
 `--rebuild` forces another latexmk run after an earlier failure has been fixed.
 
-Persistent defaults live in `1.0.0.0_config/build.json`:
+Persistent build defaults are part of `1.0.0.0_config/thesis-config.tex`:
 
-```json
-{
-    "engine": "pdflatex",
-    "runner": "latexmk"
-}
+```tex
+\newcommand{\ThesisBuildEngine}{pdflatex}
+\newcommand{\ThesisBuildRunner}{latexmk}
 ```
 
 Allowed engines: `pdflatex`, `lualatex`, `xelatex`. Allowed runners: `latexmk`,
-`direct`. Command-line options override this file. The JSON file applies only to
-the Python helper; editors and Overleaf use their own build settings. The active
+`direct`. Command-line options take precedence. The helper reads these two
+values from the single configuration file; `build.json` is retained only as
+its legacy fallback. Editors and Overleaf use their own build settings. The
 TeX distribution is selected through `PATH` or the editor's executable paths;
 a document switch cannot install or select a system distribution.
 

@@ -161,7 +161,7 @@
     const url = URL.createObjectURL(new Blob([content], { type })), link = el('a');
     link.href = url; link.download = name; document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
-  $('download').addEventListener('click', () => { download('thesis-configuration.zip', C.zip(generated), 'application/zip'); status('Configuration ZIP downloaded. Extract it into your existing thesis project.'); });
+  $('download').addEventListener('click', () => { download('thesis-config.tex', generated['1.0.0.0_config/thesis-config.tex'], 'text/plain;charset=utf-8'); status('Downloaded thesis-config.tex. Replace 1.0.0.0_config/thesis-config.tex in your project, then compile main.tex.'); });
   $('save').addEventListener('click', () => { if ($('download').disabled) { status('Please correct the invalid field first.', true); return; } download('thesis-setup.json', generated['thesis-setup.json'], 'application/json'); status('Settings saved. Import this JSON to continue editing later.'); });
   $('import').addEventListener('click', () => $('import-file').click());
   $('import-file').addEventListener('change', async event => {
@@ -179,8 +179,13 @@
   document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
     activeView = button.dataset.view;
     for (const view of ['cover', 'body', 'files']) $(view + '-stage').hidden = view !== activeView;
-    document.querySelectorAll('[data-view]').forEach(tab => { tab.classList.toggle('active', tab === button); tab.setAttribute('aria-pressed', String(tab === button)); });
+    document.querySelectorAll('[data-view]').forEach(tab => { tab.classList.toggle('active', tab === button); tab.setAttribute('aria-selected', String(tab === button)); tab.tabIndex = tab === button ? 0 : -1; });
     $('preview-label').textContent = activeView === 'cover' ? 'A4 · Cover' : activeView === 'body' ? 'A4 · Illustrative text layout' : 'Your download · Exact file contents';
+  }));
+  const tabs = Array.from(document.querySelectorAll('[data-view]'));
+  tabs.forEach((tab, index) => tab.addEventListener('keydown', event => {
+    const next = event.key === 'ArrowRight' ? (index + 1) % tabs.length : event.key === 'ArrowLeft' ? (index + tabs.length - 1) % tabs.length : event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : null;
+    if (next !== null) { event.preventDefault(); tabs[next].focus(); tabs[next].click(); }
   }));
   syncControls(); render();
 })();

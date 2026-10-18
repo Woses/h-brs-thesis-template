@@ -68,6 +68,11 @@ def main():
                         break
                     time.sleep(.1)
                 assert evaluate("document.querySelectorAll('.palette-card').length") == 4
+                assert evaluate("document.querySelectorAll('.brand-symbol, .topbar svg, .topbar img').length") == 0
+                assert evaluate("Array.from(document.querySelectorAll('[role=tab]')).every(tab => tab.getBoundingClientRect().height >= 48)")
+                evaluate("document.querySelector('#tab-cover').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}))")
+                assert evaluate("document.querySelector('#tab-body').getAttribute('aria-selected')") == 'true'
+                evaluate("document.querySelector('#tab-cover').click()")
                 call('Emulation.setDeviceMetricsOverride', {'width': 1440, 'height': 1100, 'deviceScaleFactor': 1, 'mobile': False})
                 OUTPUT.mkdir(exist_ok=True)
                 (OUTPUT / 'configurator-desktop.png').write_bytes(base64.b64decode(call('Page.captureScreenshot', {'format':'png'})['data']))
@@ -87,24 +92,29 @@ def main():
                     setField('citations','author-year');setField('font','termes');
                     setField('left',35);document.getElementById('download').click();""")
                 for _ in range(100):
-                    if (downloads / 'thesis-configuration.zip').exists():
+                    if (downloads / 'thesis-config.tex').exists():
                         break
                     time.sleep(.1)
-                with zipfile.ZipFile(downloads / 'thesis-configuration.zip') as archive:
-                    assert archive.testzip() is None
-                    metadata = archive.read('1.0.0.0_config/metadata.tex').decode()
-                    assert 'Ada Lovelace' in metadata and '\\UseDepartment{social-policy}' in metadata
-                    assert '\\&' in metadata and '\\_' in metadata and '\\%' in metadata
-                    assert '\\textbackslash{}input\\{x\\}' in metadata, metadata
-                    style = archive.read('1.0.0.0_config/style.tex').decode()
-                    assert '{plainnat}' in style and '{termes}' in style
-                    preset = json.loads(archive.read('thesis-setup.json'))
-                    assert preset['palette'] == 'blue' and preset['circles'] == 'large'
-                    # Retain this actual browser export for a later compile check.
-                    shutil.copy2(downloads / 'thesis-configuration.zip', OUTPUT / 'configurator-browser-export.zip')
+                metadata = (downloads / 'thesis-config.tex').read_text()
+                assert 'Ada Lovelace' in metadata and '\\UseDepartment{social-policy}' in metadata
+                assert '\\&' in metadata and '\\_' in metadata and '\\%' in metadata
+                assert '\\textbackslash{}input\\{x\\}' in metadata, metadata
+                assert '{plainnat}' in metadata and '{termes}' in metadata
+                assert '\\UseBlueCover' in metadata and '\\UseLargeCoverCircles' in metadata
+                shutil.copy2(downloads / 'thesis-config.tex', OUTPUT / 'configurator-browser-export.tex')
+                # The compile test applies only the real downloaded .tex file.
+                with zipfile.ZipFile(OUTPUT / 'configurator-browser-export.zip', 'w') as overlay:
+                    overlay.writestr('1.0.0.0_config/thesis-config.tex', metadata)
+                evaluate("document.getElementById('save').click()")
+                for _ in range(100):
+                    if (downloads / 'thesis-setup.json').exists():
+                        break
+                    time.sleep(.1)
+                preset = json.loads((downloads / 'thesis-setup.json').read_text())
+                assert preset['palette'] == 'blue' and preset['circles'] == 'large'
                 evaluate("""document.querySelector('[data-view=files]').click();
                     const select=document.getElementById('file-select');
-                    select.value='1.0.0.0_config/metadata.tex'; select.dispatchEvent(new Event('change'))""")
+                    select.value='1.0.0.0_config/thesis-config.tex'; select.dispatchEvent(new Event('change'))""")
                 assert evaluate("document.getElementById('file-content').textContent.includes('Ada Lovelace')")
                 evaluate("document.querySelector('[data-view=body]').click()")
                 assert evaluate("document.getElementById('sample-one').textContent.includes('Scheel (1997)')")
@@ -130,7 +140,7 @@ def main():
                 (OUTPUT / 'configurator-mobile.png').write_bytes(base64.b64decode(call('Page.captureScreenshot', {'format':'png'})['data']))
                 assert not errors, errors
                 connection.close()
-                print('Browser QA passed: controls, invalid fields, download ZIP, JSON import, files, citations, escaping, desktop and mobile.')
+                print('Browser QA passed: controls, invalid fields, single .tex download, JSON import, accessible preview tabs, header without logo, citations, escaping, desktop and mobile.')
             finally:
                 browser.terminate()
                 try:

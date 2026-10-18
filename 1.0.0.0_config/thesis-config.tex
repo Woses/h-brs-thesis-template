@@ -1,0 +1,68 @@
+% !TeX root = ../main.tex
+% SINGLE CONFIGURATION FILE -- replace this file with the configurator download.
+% These three sections are applied at the appropriate stages of the preamble.
+
+% 1. Fonts, page layout, and citations (before the document class).
+\newcommand{\ConfigureThesisStyle}{%
+% Document formatting. The local configurator can generate this file.
+\newcommand{\ThesisBaseFontSize}{12pt}
+% Body font: latin-modern, sans, or termes. Mathematics keeps its existing font.
+\newcommand{\ThesisFontPreset}{latin-modern}
+\newcommand{\ThesisLineSpacing}{1.5}
+\newcommand{\ThesisMarginLeft}{25mm}
+\newcommand{\ThesisMarginRight}{25mm}
+\newcommand{\ThesisMarginTop}{25mm}
+\newcommand{\ThesisMarginBottom}{25mm}
+\newcommand{\ThesisParagraphStyle}{indent}
+% Citation mode: numeric or author-year. BibTeX remains the bibliography tool.
+\newcommand{\ThesisCitationMode}{numeric}
+\newcommand{\ThesisBibliographyStyle}{plain}
+}
+
+% 2. Cover and optional document sections (after switch definitions).
+\newcommand{\ConfigureThesisOptions}{%
+\UseWhiteCover
+\UseSmallCoverCircles
+\ThesisTwoSidedtrue
+\ShowTemplateNotestrue
+\ShowDeclarationtrue
+\ShowAcknowledgementstrue
+\ShowListOfFigurestrue
+\ShowListOfTablestrue
+\ShowGlossarytrue
+\ShowAppendixtrue
+\ShowTitleBackgroundtrue
+\ShowUniversityLogotrue
+}
+
+% 3. Thesis details (after department commands are available).
+\newcommand{\ConfigureThesisMetadata}{%
+% Replace these example values with your own thesis details.
+\newcommand{\ThesisTitle}{Mechanical Properties of Microelectronic Wire Bonds}
+\newcommand{\ThesisAuthor}{First Name Last Name}
+\newcommand{\ThesisType}{Bachelor Thesis}
+\newcommand{\ThesisDegree}{Bachelor of Science (B.Sc.)}
+\newcommand{\ThesisProgramme}{Chemistry with Materials Science}
+\newcommand{\ThesisUniversity}{Bonn-Rhein-Sieg University of Applied Sciences}
+% ============================================================================
+% DEPARTMENT SELECTION -- uncomment exactly ONE line.
+% The English label appears to the right of the logo on all four cover presets.
+% ============================================================================
+% \UseDepartment{management-sciences}
+% \UseDepartment{computer-science}
+% \UseDepartment{engineering-communication}
+\UseDepartment{natural-sciences}
+% \UseDepartment{social-policy}
+% \UseDepartment{none} % University logo without a department label.
+
+\newcommand{\ThesisFirstExaminer}{First Examiner Name}
+\newcommand{\ThesisSecondExaminer}{Second Examiner Name}
+\newcommand{\ThesisBoardChair}{Chair of the examination board}
+\newcommand{\ThesisSubmissionDate}{\today}
+% Legacy reference value; the cover now displays the full submission date.
+\newcommand{\ThesisCoverYear}{\the\year}
+}
+
+% Build defaults for the Python helper. Editors use their own compiler setting.
+\newcommand{\ThesisBuildEngine}{pdflatex}
+\newcommand{\ThesisBuildRunner}{latexmk}

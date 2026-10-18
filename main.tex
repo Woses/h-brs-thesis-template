@@ -12,7 +12,7 @@
 %   4.0.0.0_bibliography/    Literature entries in references.bib
 %
 % Build instructions: README.md; platform checks: COMPATIBILITY.md.
-% The optional Python helper reads 1.0.0.0_config/build.json for compiler settings.
+% The optional Python helper reads 1.0.0.0_config/thesis-config.tex for compiler settings.
 % Editors and Overleaf use their own compiler settings.
 
 % ============================================================================
@@ -29,12 +29,12 @@
 
 % Dependencies and fonts; author/title details; page styling; reusable commands.
 \input{1.0.0.0_config/packages}
-% Department labels and selector; choose the department in metadata.tex.
+% Department labels and selector; choose the department in thesis-config.tex.
 \input{1.0.0.0_config/departments}
 \input{1.0.0.0_config/metadata}
 \input{1.0.0.0_config/layout}
 \input{1.0.0.0_config/commands}
-% Vector cover artwork and positioning; colour switches are in options.tex.
+% Vector cover artwork and positioning; colour switches are in thesis-config.tex.
 \input{1.0.0.0_config/cover}
 
 % ============================================================================
@@ -53,7 +53,7 @@
 \pagenumbering{roman}
 \hypersetup{pageanchor=true}
 
-% Guidance for template users; disable in options.tex before submission.
+% Guidance for template users; disable in thesis-config.tex before submission.
 \ifShowTemplateNotes
     \input{1.0.0.1_front_matter/template_notes}
 \fi
@@ -125,7 +125,7 @@
 % ============================================================================
 % 7. APPENDIX -- lettered chapters, continuous Arabic page numbers
 % ============================================================================
-% Enable or disable with ShowAppendix in 1.0.0.0_config/options.tex.
+% Enable or disable with ShowAppendix in 1.0.0.0_config/thesis-config.tex.
 \ifShowAppendix
     \appendix
     \input{3.0.0.0_back_matter/appendix}
