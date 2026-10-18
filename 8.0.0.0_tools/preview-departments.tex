@@ -1,0 +1,24 @@
+% Compile from the repository root; this preview does not change your settings.
+% Twenty pages: all five departments in each of the four cover palettes.
+\documentclass[12pt,a4paper]{report}
+\input{1.0.0.0_config/options}
+\input{1.0.0.0_config/packages}
+\input{1.0.0.0_config/departments}
+\input{1.0.0.0_config/metadata}
+\input{1.0.0.0_config/layout}
+\input{1.0.0.0_config/commands}
+\input{1.0.0.0_config/cover}
+\begin{document}
+\hypersetup{pageanchor=false}
+\pagenumbering{gobble}
+\pagestyle{empty}
+\ShowUniversityLogotrue
+\foreach \palette in {UseWhiteCover,UseBlueCover,UseGrayCirclesCover,UseGrayBackgroundCover}{%
+    \foreach \department in {management-sciences,computer-science,engineering-communication,natural-sciences,social-policy}{%
+        \csname\palette\endcsname
+        \UseDepartment{\department}
+        \ThesisCover
+        \null\clearpage
+    }%
+}
+\end{document}

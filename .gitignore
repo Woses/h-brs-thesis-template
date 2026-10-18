@@ -1,0 +1,26 @@
+# Generated files; input PDFs in the figures/resources directories are retained.
+9.0.0.0_output/*
+!9.0.0.0_output/.gitkeep
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.lof
+*.lot
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+*.dvi
+/main.pdf
+/main-small-circles.pdf
+/main-large-circles.pdf
+/main-white.pdf
+/main-swapped.pdf
+/main-gray-circles.pdf
+/main-gray-background.pdf
+__pycache__/
+.DS_Store
+/7.0.0.0_configurator/dist/

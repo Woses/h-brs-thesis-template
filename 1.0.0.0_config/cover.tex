@@ -1,0 +1,170 @@
+% !TeX root = ../main.tex
+% A4 cover recreated from 0.0.0.0_resources/cover-reference.png.
+% Decorative shapes and the university mark are vectors, with no live logo fonts.
+% University cyan: the supplied RGB value for screen/PDF output.
+\definecolor{ThesisCoverBlue}{RGB}{11,161,226}
+% Shared light gray for both grayscale presets; adjust this single value.
+\definecolor{ThesisCoverGray}{RGB}{230,230,230}
+% Cover text sizes can be adjusted independently.
+\newcommand{\CoverDegreeFont}{\fontsize{16}{19}\selectfont}
+\newcommand{\CoverExaminerFont}{\fontsize{14}{17}\selectfont}
+
+% Circle size is independent of the palette; small covers lower the title block.
+\newcommand{\DrawCoverCircles}{%
+    \ifSmallCoverCircles
+        % Small circles aligned on the vertical page midpoint (148.5 mm on A4).
+        % CD guide PDF page 5: ring thickness = 1/5 of the outer diameter,
+        % so the inner radius is 3/5 of the outer radius (41.4 / 69 mm).
+        \fill[CoverShape] (0,0.5\paperheight) circle[radius=69mm];
+        \fill[CoverPaper] (0,0.5\paperheight) circle[radius=41.4mm];
+        \fill[CoverShape] (\paperwidth,0.5\paperheight) circle[radius=69mm];
+    \else
+        % Original large ring and disc, cropped by the physical page edges.
+        \fill[CoverShape] (0,153) circle[radius=93mm];
+        \fill[CoverPaper] (0,153) circle[radius=54mm];
+        \fill[CoverShape] (211,154) circle[radius=93mm];
+    \fi
+}
+% Automatic logo palette: color on white, white on blue, black on gray.
+% PDF variants contain transparent vector outlines extracted from the CD guide.
+\newcommand{\ThesisUniversityLogo}{%
+    \begingroup
+        \def\LogoVariant{color}%
+        \ifShowTitleBackground
+            \ifCoverGrayscale
+                \def\LogoVariant{black}%
+            \else
+                \ifCoverColorsSwapped
+                    \def\LogoVariant{white}%
+                \fi
+            \fi
+        \fi
+        \includegraphics[width=85mm]{h-brs-logo/\LogoVariant.pdf}%
+    \endgroup
+}
+
+% A tight blue backing keeps white lettering legible over the white shapes.
+% Only the lines crossing the shapes need this treatment.
+\newcommand{\CoverContrastText}[1]{%
+    \ifShowTitleBackground
+        \ifCoverColorsSwapped
+            \ifCoverGrayscale
+                #1%
+            \else
+                {\setlength{\fboxsep}{2pt}\colorbox{ThesisCoverBlue}{\strut #1}}%
+            \fi
+        \else
+            #1%
+        \fi
+    \else
+        #1%
+    \fi
+}
+
+\newcommand{\ThesisCover}{%
+    \AddToShipoutPictureBG*{%
+        \AtPageLowerLeft{%
+            \begin{tikzpicture}[x=1mm,y=1mm]
+                % Keep the artwork flush with the physical page edges.
+                \clip (0,0) rectangle (\paperwidth,\paperheight);
+                \colorlet{CoverAccent}{ThesisCoverBlue}
+                \ifCoverGrayscale
+                    \colorlet{CoverAccent}{ThesisCoverGray}
+                \fi
+                \colorlet{CoverPaper}{white}
+                \colorlet{CoverShape}{CoverAccent}
+                \colorlet{CoverText}{black}
+                \ifCoverColorsSwapped
+                    \colorlet{CoverPaper}{CoverAccent}
+                    \colorlet{CoverShape}{white}
+                \fi
+                \ifShowTitleBackground
+                    \ifCoverColorsSwapped
+                        \ifCoverGrayscale\else
+                            \colorlet{CoverText}{white}
+                        \fi
+                    \fi
+                    \fill[CoverPaper] (0,0) rectangle (\paperwidth,\paperheight);
+                    \DrawCoverCircles
+                \else
+                    \fill[white] (0,0) rectangle (\paperwidth,\paperheight);
+                \fi
+
+                % Positions are measured from the bottom-left corner of A4.
+                % Fixed blocks follow the reference; keep metadata concise.
+                \begin{scope}[every node/.style={
+                    align=center, text=CoverText, inner sep=0pt,
+                    font=\normalfont\singlespacing}]
+                    \ifShowUniversityLogo
+                        % Upper-left placement follows cover-logo-position-reference.png.
+                        % Transparent asset margins place the visible mark about
+                        % 10 mm below the page top, preserving its proportions.
+                        \node[anchor=north west, font=\normalfont] at (20,291)
+                            {\ThesisUniversityLogo};
+                    \else
+                        % The text-only alternative also stays in the header.
+                        \node[anchor=north west, align=left, text width=77mm,
+                            font=\normalfont\linespread{1}\selectfont]
+                            at (24,285.3) {\ThesisUniversity};
+                    \fi
+                    % CD guide PDF page 8: department beside the wordmark.
+                    \ifShowDepartment
+                        \node[anchor=north west, align=left, text width=77mm,
+                            font=\ThesisDepartmentFont] at (112,285.3)
+                            {\ThesisDepartmentHeading};
+                    \fi
+
+                    % Lower the title/author/date block only for small circles.
+                    % Logo, department, and examiner positions stay fixed.
+                    \def\CoverTitleShift{0mm}%
+                    \def\CoverDegreeShift{0mm}%
+                    \ifSmallCoverCircles
+                        \def\CoverTitleShift{-15mm}%
+                        \def\CoverDegreeShift{5mm}%
+                    \fi
+                    % Thesis type directly above the larger title.
+                    \node[anchor=north, text width=174mm, yshift=\CoverTitleShift,
+                        font=\normalfont\linespread{1}\normalsize]
+                        at (105,260) {\ThesisType};
+                    \node[anchor=north, text width=174mm, yshift=\CoverTitleShift,
+                        font=\normalfont\linespread{1}\Large\bfseries]
+                        (thesisTitle) at (105,254) {\ThesisTitle};
+                    % Follow the title's actual height to support wrapped titles.
+                    \node[anchor=north, text width=170mm, yshift=-3mm,
+                        font=\normalfont\linespread{1}\selectfont]
+                        at (thesisTitle.south) {
+                        {\small by}\\[2.5mm]
+                        {\fontsize{14}{17}\selectfont\textbf{\ThesisAuthor}}\\[3mm]
+                        {\small Submitted on \ThesisSubmissionDate}
+                    };
+
+                    % Introductory line lowered by 6 pt. The larger degree sits
+                    % 3 mm lower than before, with the programme directly below.
+                    % Raise this whole block only for the small-circle cover.
+                    \node[anchor=north, text width=180mm, yshift=\CoverDegreeShift]
+                        at (105,86) {
+                        \raisebox{-6pt}[\height][\depth]{%
+                            \small \CoverContrastText{In partial fulfilment of the requirements for the degree of}%
+                        }\\[9mm]
+                        {\CoverDegreeFont\textbf{\ThesisDegree}}\\[1mm]
+                        {\small in}\\[1mm]
+                        \textbf{\ThesisProgramme}
+                    };
+                    % Examiner details replace the standalone year at the foot.
+                    \node[anchor=north, text width=80mm,
+                        font=\normalfont\linespread{1}\CoverExaminerFont]
+                        at (57,37) {
+                            First examiner:\\[2mm]
+                            \textbf{\ThesisFirstExaminer}
+                        };
+                    \node[anchor=north, text width=80mm,
+                        font=\normalfont\linespread{1}\CoverExaminerFont]
+                        at (153,37) {
+                            Second examiner:\\[2mm]
+                            \textbf{\ThesisSecondExaminer}
+                        };
+                \end{scope}
+            \end{tikzpicture}%
+        }%
+    }%
+}

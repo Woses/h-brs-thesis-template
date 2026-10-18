@@ -1,0 +1,58 @@
+% !TeX root = ../main.tex
+% Formatting macros must be available before the main document class is selected.
+\input{1.0.0.0_config/style}
+% Document switches: replace true with false to disable an option.
+% Compiler selection belongs to the build tool/editor, not to LaTeX content.
+\newif\ifThesisTwoSided
+\ThesisTwoSidedtrue
+\newif\ifShowTemplateNotes
+\ShowTemplateNotestrue
+\newif\ifShowDeclaration
+\ShowDeclarationtrue
+\newif\ifShowAcknowledgements
+\ShowAcknowledgementstrue
+\newif\ifShowListOfFigures
+\ShowListOfFigurestrue
+\newif\ifShowListOfTables
+\ShowListOfTablestrue
+\newif\ifShowGlossary
+\ShowGlossarytrue
+\newif\ifShowAppendix
+\ShowAppendixtrue
+\newif\ifShowTitleBackground
+\ShowTitleBackgroundtrue
+% Use the official university logo instead of typesetting the university name.
+% Set false to restore the text from metadata.tex.
+\newif\ifShowUniversityLogo
+\ShowUniversityLogotrue
+% Internal palette switches; use the named presets below to select a cover.
+\newif\ifCoverColorsSwapped
+\newif\ifCoverGrayscale
+
+% ============================================================================
+% COVER SELECTION -- choose ONE of these easy-to-read commands.
+% ============================================================================
+\newcommand{\UseWhiteCover}{%
+    \ShowTitleBackgroundtrue\CoverGrayscalefalse\CoverColorsSwappedfalse}
+\newcommand{\UseBlueCover}{%
+    \ShowTitleBackgroundtrue\CoverGrayscalefalse\CoverColorsSwappedtrue}
+\newcommand{\UseGrayCirclesCover}{%
+    \ShowTitleBackgroundtrue\CoverGrayscaletrue\CoverColorsSwappedfalse}
+\newcommand{\UseGrayBackgroundCover}{%
+    \ShowTitleBackgroundtrue\CoverGrayscaletrue\CoverColorsSwappedtrue}
+
+% Uncomment ONE preset. Both gray variants use black text.
+\UseWhiteCover          % White background, blue circles, black text.
+%\UseBlueCover           % Blue background, white circles, white text.
+%\UseGrayCirclesCover    % White background, light gray circles, black text.
+%\UseGrayBackgroundCover % Light gray background, white circles, black text.
+
+% ============================================================================
+% COVER CIRCLE SIZE -- choose ONE, independently of the colour preset above.
+% ============================================================================
+\newif\ifSmallCoverCircles
+\newcommand{\UseLargeCoverCircles}{\SmallCoverCirclesfalse}
+\newcommand{\UseSmallCoverCircles}{\SmallCoverCirclestrue}
+
+%\UseLargeCoverCircles     % Original large circles (93 mm outer radius).
+\UseSmallCoverCircles   % Smaller circles, vertically centred on the page.

@@ -1,0 +1,22 @@
+% Compile from the repository root. Eight covers: four palettes at each size.
+\documentclass[12pt,a4paper]{report}
+\input{1.0.0.0_config/options}
+\input{1.0.0.0_config/packages}
+\input{1.0.0.0_config/departments}
+\input{1.0.0.0_config/metadata}
+\input{1.0.0.0_config/layout}
+\input{1.0.0.0_config/commands}
+\input{1.0.0.0_config/cover}
+\begin{document}
+\hypersetup{pageanchor=false}
+\pagenumbering{gobble}
+\pagestyle{empty}
+\foreach \size in {UseLargeCoverCircles,UseSmallCoverCircles}{%
+    \foreach \palette in {UseWhiteCover,UseBlueCover,UseGrayCirclesCover,UseGrayBackgroundCover}{%
+        \csname\size\endcsname
+        \csname\palette\endcsname
+        \ThesisCover
+        \null\clearpage
+    }%
+}
+\end{document}

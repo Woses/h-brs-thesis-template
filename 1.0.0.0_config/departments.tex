@@ -1,0 +1,46 @@
+% !TeX root = ../main.tex
+% English department names from https://www.h-brs.de/en/hochschule.
+% Choose one key with \UseDepartment{...} in metadata.tex.
+\newif\ifShowDepartment
+\newcommand{\ThesisDepartment}{}
+\newcommand{\ThesisDepartmentHeading}{}
+
+\makeatletter
+\newcommand{\DeclareThesisDepartment}[3]{%
+    \@namedef{thesisdepartment@#1}{%
+        \ShowDepartmenttrue
+        \renewcommand{\ThesisDepartment}{Department of #2}%
+        \renewcommand{\ThesisDepartmentHeading}{Department of\\#3}%
+    }%
+}
+\newcommand{\UseDepartment}[1]{%
+    \@ifundefined{thesisdepartment@#1}{%
+        \PackageError{thesis}{Unknown department '#1'}%
+            {Choose a department key listed in metadata.tex.}%
+    }{\csname thesisdepartment@#1\endcsname}%
+}
+\@namedef{thesisdepartment@none}{%
+    \ShowDepartmentfalse
+    \renewcommand{\ThesisDepartment}{}%
+    \renewcommand{\ThesisDepartmentHeading}{}%
+}
+\makeatother
+
+\DeclareThesisDepartment{management-sciences}
+    {Management Sciences}{Management Sciences}
+\DeclareThesisDepartment{computer-science}
+    {Computer Science}{Computer Science}
+\DeclareThesisDepartment{engineering-communication}
+    {Engineering and Communication}{Engineering and\\Communication}
+\DeclareThesisDepartment{natural-sciences}
+    {Natural Sciences}{Natural Sciences}
+\DeclareThesisDepartment{social-policy}
+    {Social Policy and Social Security Studies}
+    {Social Policy and\\Social Security Studies}
+
+% Editable sans-serif label, separate from the outlined official logo.
+% The CD guide specifies Frutiger 45 Light; Latin Modern Sans is the portable
+% substitute here. Override this command when a licensed Frutiger is available.
+\newcommand{\ThesisDepartmentFont}{%
+    \linespread{1}\sffamily\mdseries\fontsize{10.8}{13.5}\selectfont
+}

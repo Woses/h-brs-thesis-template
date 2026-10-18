@@ -1,0 +1,46 @@
+% !TeX root = ../main.tex
+\usepackage{iftex}
+\usepackage{etoolbox}
+\ifPDFTeX
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+    \ifdefstring{\ThesisFontPreset}{termes}{\usepackage{tgtermes}}{}
+\else
+    \usepackage{fontspec}
+    % File names avoid dependence on operating-system font registration.
+    \setmainfont{lmroman10-regular.otf}[
+        BoldFont=lmroman10-bold.otf,
+        ItalicFont=lmroman10-italic.otf,
+        BoldItalicFont=lmroman10-bolditalic.otf]
+    \setsansfont{lmsans10-regular.otf}[
+        BoldFont=lmsans10-bold.otf,
+        ItalicFont=lmsans10-oblique.otf,
+        BoldItalicFont=lmsans10-boldoblique.otf]
+    \setmonofont{lmmono10-regular.otf}[
+        ItalicFont=lmmono10-italic.otf]
+    \ifdefstring{\ThesisFontPreset}{termes}{%
+        \setmainfont{texgyretermes-regular.otf}[
+            BoldFont=texgyretermes-bold.otf,
+            ItalicFont=texgyretermes-italic.otf,
+            BoldItalicFont=texgyretermes-bolditalic.otf]
+    }{}
+\fi
+\ifdefstring{\ThesisFontPreset}{sans}{\renewcommand{\familydefault}{\sfdefault}}{}
+\usepackage[english]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs,array,longtable,tabularx}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{eso-pic}
+\usepackage{tikz}
+\ifdefstring{\ThesisCitationMode}{author-year}{%
+    \usepackage[authoryear,round]{natbib}
+}{%
+    \usepackage[numbers,square]{natbib}
+}
+\usepackage[hidelinks]{hyperref}
