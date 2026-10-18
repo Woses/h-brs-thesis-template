@@ -1,0 +1,146 @@
+\documentclass[12pt,a4paper,twoside,ngerman]{report}
+%\documentclass[12pt,a4paper,twoside,draft]{report}
+%
+%
+%%% PACKAGES
+%
+%\usepackage{ngerman}
+\usepackage{babel}
+
+%\usepackage[utf8]{inputenc} % set input encoding (not needed with XeLaTeX)
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+
+%\usepackage[ansinew]{inputenc}
+
+\usepackage{dissde}
+\usepackage{graphicx} % support the \includegraphics command and options
+% \usepackage[parfill]{parskip} % Activate to begin paragraphs with an empty line rather than an indent
+\usepackage{booktabs} % for much better looking tables
+\usepackage{array} % for better arrays (eg matrices) in maths
+\usepackage{paralist} % very flexible & customisable lists (eg. enumerate/itemize, etc.)
+\usepackage{verbatim} % adds environment for commenting out blocks of text & for better verbatim
+\usepackage{subfig} % make it possible to include more than one captioned figure/table in a single float
+\usepackage{fancyhdr} % This should be set AFTER setting up the page geometry
+\usepackage[thinspace, thinqspace]{fancyunits}
+\usepackage{setspace}
+\usepackage{tabularx,longtable}
+\usepackage{ltxtable}
+%
+\usepackage{psfrag}
+\usepackage{pstricks,pst-plot}
+%
+%
+%%%%% Pagestyle %%%%%
+%
+\evensidemargin =0cm						% einseitig
+\hoffset=0cm
+\oddsidemargin =0cm
+\textwidth = 16.5cm
+\textheight = 24.5cm 							%25cm
+\voffset = -0.5cm								%-0.5cm
+\topmargin = -1cm								%0cm
+\headheight = 1cm								%27.2pt % ursprünglich 15pt
+\headsep = 0.75cm								%22pt
+%
+\pagestyle{fancy}																					% eigener Seitenstil
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
+\fancyhf{} %
+%
+%\fancyhead[LE,RO]{\sl\thepage}%				% O = ungerade, E=gerade	% thepage = Seitennummer 
+%%\fancyhead[LO]{\bfseries\rightmark} %			% \rightmark= Section-Name % \leftmark= Chapter-Name
+%\fancyhead[LO]{\sl\leftmark} %				% wenn nur Chapter-Name oben stehen soll
+%\fancyhead[RE]{\sl\leftmark}%
+\fancyhead[R]{\sl\thepage}%     %für einseitig
+%\fancyfoot[R]{\sl\thepage}
+\fancyhead[L]{\sl\leftmark} %    %für einseitig
+%
+\renewcommand{\headrulewidth}{0.2pt}						%  Dicke der Kopfzeilenlinie
+\renewcommand{\footrulewidth}{0pt}%
+\addtolength{\headheight}{0.5pt}%
+%
+\fancypagestyle{plain}{%
+\fancyhead{}%
+\renewcommand{\headrulewidth}{0pt}%
+}
+% Verbreiterung des Bereiches der Seitenzahlen in den Verzeichnissen:
+\makeatletter 	
+\renewcommand*{\@pnumwidth}{2.4em}
+\makeatother 
+%
+\onehalfspacing 											% 1.5 linespace
+\setcounter{secnumdepth}{2}                             %Nummerrierung der Kapitel bis zur Ebene {....}
+%
+%
+%%%%% Weitere Einstellungen %%%%%
+%
+%
+%	Lockern der Trennschärfe
+\hyphenpenalty=400	%500	%Standard: \hyphenpenalty=50
+\tolerance=700			%800	%Standard: \tolerance=200
+%
+%
+\vfuzz5pt % Don't report over-full v-boxes if over-edge is small
+\hfuzz5pt % Don't report over-full h-boxes if over-edge is small
+%
+%
+\newcommand{\mum}{\,\textmu m}	% Definition einer Kurzvariante von µm 
+%
+%
+\hyphenation{Material-eigen-schaften material-physikalischen material-physikalische Eigen-schaften Haupt-form-änderung Formel-zeichen}
+%
+%
+% Veränderte Spaltenformate für tabularx
+\newcolumntype{G}{>{\arraybackslash}m{25mm}}
+%
+%
+% Hintergrundbild für Titelseite
+\usepackage{eso-pic}
+\newcommand\BackgroundPic{%
+\put(0,0){%
+\parbox[b][\paperheight]{\paperwidth}{%
+\vfill
+\centering
+\includegraphics[width=\paperwidth,height=\paperheight,%
+keepaspectratio]{chapter/pics/Logo}%
+\vfill
+}}}
+%
+%
+\begin{document}
+\input{chapter/TitlepageBSc}
+\input{chapter/Hinweis} % bitte spaeter entfernen
+\include{chapter/Eidesstatt}
+%\input{chapter/TitlepageDiss}
+\include{chapter/Danksagung}
+\include{chapter/Abstract}
+
+\pagenumbering{Roman}
+\tableofcontents 	
+\listoffigures 		
+\listoftables 		
+\include{chapter/Acronym}	%\clearemptydoublepage
+%
+%
+\include{chapter/Einleitung}
+\include{chapter/StandDerTechnik}
+\include{chapter/Methoden}
+\include{chapter/Ergebnisse}
+\include{chapter/Diskussion}
+%
+%
+% ----------------------------------------------------------------------
+% Bibliographie 
+% ----------------------------------------------------------------------
+\bibliographystyle{dre}
+\addcontentsline{toc}{chapter}{\textbf{\bibname}}
+\singlespacing
+\bibliography{dre} 			%Literaturverzeichnis
+%\newpage
+\include{chapter/Anhang}
+%
+%
+\end{document}
