@@ -19,15 +19,17 @@
   };
   const enums = {
     palette: Object.keys(palettes), circles: ['small', 'large'], department: Object.keys(departments),
-    engine: ['pdflatex', 'lualatex', 'xelatex'], runner: ['latexmk', 'direct'], font: ['latin-modern', 'sans', 'termes'],
-    fontSize: ['10', '11', '12'], spacing: ['1', '1.15', '1.5', '2'], paragraphs: ['indent', 'spaced'],
-    citations: ['numeric-sorted', 'numeric-order', 'numeric-abbreviated', 'author-year']
+    language: ['en', 'de'], plainPaper: ['white', 'gray', 'cyan'], coverInk: ['auto', 'black', 'white'], logoVariant: ['auto', 'color', 'white', 'black', 'cyan-white'],
+    engine: ['pdflatex', 'lualatex', 'xelatex'], runner: ['latexmk', 'direct'], font: ['latin-modern', 'sans', 'termes', 'arial', 'times-new-roman', 'calibri'],
+    fontSize: ['10', '11', '12'], spacing: ['1', '1.15', '1.25', '1.5', '1.75', '2'], paragraphs: ['indent', 'spaced'],
+    citations: ['numeric-sorted', 'numeric-order', 'numeric-abbreviated', 'author-year', 'author-year-etal']
   };
   const textFields = ['title', 'author', 'type', 'degree', 'programme', 'university', 'firstExaminer', 'secondExaminer', 'boardChair', 'date'];
   const margins = ['left', 'right', 'top', 'bottom'];
   function normalize(candidate, defaults) {
     if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) throw new Error('Choose a valid settings JSON file.');
-    const out = { ...defaults };
+    // Older JSON presets remain valid: new independent choices have safe defaults.
+    const out = { language: 'en', plainPaper: 'white', coverInk: 'auto', logoVariant: 'auto', ...defaults };
     for (const [key, allowed] of Object.entries(enums)) {
       if (Object.hasOwn(candidate, key)) {
         const value = String(candidate[key]);
@@ -66,16 +68,24 @@
     const replacements = { '\\': '\\textbackslash{}', '{': '\\{', '}': '\\}', '#': '\\#', '$': '\\$', '%': '\\%', '&': '\\&', '_': '\\_', '~': '\\textasciitilde{}', '^': '\\textasciicircum{}' };
     return String(value).replace(/[\\{}#$%&_~^]/g, char => replacements[char]);
   }
-  function dateLabel(value) {
-    return new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(value ? new Date(value + 'T12:00:00Z') : new Date());
+  function dateLabel(value, language = 'en') {
+    return new Intl.DateTimeFormat(language === 'de' ? 'de-DE' : 'en-US', { month: 'long', day: 'numeric', year: 'numeric' }).format(value ? new Date(value + 'T12:00:00') : new Date());
+  }
+  function appearance(s) {
+    const palette = palettes[s.palette];
+    const paper = s.background ? palette.paper : { white: '#ffffff', gray: '#e6e6e6', cyan: '#0ba1e2' }[s.plainPaper];
+    const ink = s.coverInk === 'auto' ? (s.background ? palette.ink : s.plainPaper === 'cyan' ? '#ffffff' : '#141b20') : s.coverInk === 'white' ? '#ffffff' : '#141b20';
+    const logo = s.logoVariant === 'auto' ? (s.background ? palette.logo : s.plainPaper === 'cyan' ? 'white' : s.plainPaper === 'gray' ? 'black' : 'color') : s.logoVariant;
+    return { ...palette, paper, ink, logo };
   }
   function files(state, data) {
     const s = normalize(state, data.defaults);
-    const styles = { 'numeric-sorted': 'plain', 'numeric-order': 'unsrt', 'numeric-abbreviated': 'abbrv', 'author-year': 'plainnat' };
+    const styles = { 'numeric-sorted': 'plain', 'numeric-order': 'unsrt', 'numeric-abbreviated': 'abbrv', 'author-year': 'plainnat', 'author-year-etal': 'abbrvnat' };
     const styleValues = {
+      ThesisLanguage: s.language, ThesisPlainPaper: s.plainPaper, ThesisCoverInk: s.coverInk, ThesisLogoVariant: s.logoVariant,
       ThesisBaseFontSize: s.fontSize + 'pt', ThesisFontPreset: s.font, ThesisLineSpacing: s.spacing,
       ThesisMarginLeft: s.left + 'mm', ThesisMarginRight: s.right + 'mm', ThesisMarginTop: s.top + 'mm', ThesisMarginBottom: s.bottom + 'mm',
-      ThesisParagraphStyle: s.paragraphs, ThesisCitationMode: s.citations === 'author-year' ? 'author-year' : 'numeric', ThesisBibliographyStyle: styles[s.citations]
+      ThesisParagraphStyle: s.paragraphs, ThesisCitationMode: s.citations.startsWith('author-year') ? 'author-year' : 'numeric', ThesisBibliographyStyle: styles[s.citations]
     };
     const values = {
       ThesisTitle: s.title, ThesisAuthor: s.author, ThesisType: s.type, ThesisDegree: s.degree,
@@ -93,7 +103,7 @@
     for (const [field, command] of Object.entries(featureCommands)) config += '\\' + command + (s[field] ? 'true' : 'false') + '\n';
     config += '}\n\n% 3. THESIS DETAILS\n\\newcommand{\\ConfigureThesisMetadata}{%\n';
     for (const [command, value] of Object.entries(values)) config += `\\newcommand{\\${command}}{${tex(value)}}\n`;
-    config += `\\UseDepartment{${s.department}}\n\\newcommand{\\ThesisSubmissionDate}{${s.date ? tex(dateLabel(s.date)) : '\\today'}}\n\\newcommand{\\ThesisCoverYear}{${s.date ? s.date.slice(0, 4) : '\\the\\year'}}\n}\n`;
+    config += `\\UseDepartment{${s.department}}\n\\newcommand{\\ThesisSubmissionDate}{${s.date ? tex(dateLabel(s.date, s.language)) : '\\today'}}\n\\newcommand{\\ThesisCoverYear}{${s.date ? s.date.slice(0, 4) : '\\the\\year'}}\n}\n`;
     config += `\n% 4. BUILD DEFAULTS (Python helper; editors use their own engine setting)\n\\newcommand{\\ThesisBuildEngine}{${s.engine}}\n\\newcommand{\\ThesisBuildRunner}{${s.runner}}\n`;
     return {
       '1.0.0.0_config/thesis-config.tex': config,
@@ -134,7 +144,7 @@
     for (const part of [...chunks, ...directories, end]) { result.set(part, position); position += part.length; }
     return result;
   }
-  const api = { palettes, departments, featureCommands, normalize, tex, dateLabel, files, zip };
+  const api = { palettes, departments, featureCommands, normalize, tex, dateLabel, appearance, files, zip };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.ThesisConfig = api;
 })(typeof window !== 'undefined' ? window : globalThis);

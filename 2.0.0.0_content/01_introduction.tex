@@ -1,4 +1,46 @@
 % !TeX root = ../main.tex
+% Supplied examples only: replace both languages or write your own chapter.
+\ThesisText{%
+\chapter{Einleitung}
+Elektrische Verbindungen zwischen einem mikroelektronischen Chip, weiteren
+elektronischen Bauteilen und Gehäuseanschlüssen werden häufig durch Drahtbonden
+hergestellt. Verwendet werden Gold, Aluminium und Kupfer sowie deren
+Legierungen und Verbundwerkstoffe \cite{Scheel1997}.
+Für die Signalübertragung beschreibt die ursprüngliche Vorlage dünne Golddrähte
+mit Durchmessern zwischen \qty{18}{\micro\metre} und \qty{32}{\micro\metre}.
+Für Leistungsanschlüsse werden bevorzugt Aluminiumdrähte und -bänder verwendet.
+Drähte mit Durchmessern von \qty{25}{\micro\metre} bis \qty{100}{\micro\metre}
+bestehen aus AlSi1; Drähte von \qty{100}{\micro\metre} bis
+\qty{500}{\micro\metre} aus hochreinem Aluminium
+(\qtyrange{99.99}{99.999}{\percent}) \cite{Heraeus2006}.
+
+\section{Drahtbonden in der Mikroelektronik}
+Drahtbonden ist eine wichtige Verbindungstechnik für elektronische Bauteile.
+Die historische Quelle der ursprünglichen Vorlage berichtet, dass trotz der
+zunehmenden Bedeutung von Flip-Chip, Wafer-Level-Packaging und
+Through-Silicon-Vias \qty{87}{\percent} der mikroelektronischen Bauteile
+chipseitig drahtgebondet wurden. \qty{25}{\percent} dieser Bauteile verwendeten
+komplexe Mehrchip-Aufbauten \cite{Eloy2009}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{ball-bonding.png}
+    \caption[Prinzip des Ball/Wedge-Bondens]{Prinzip des Ball/Wedge-Bondens,
+        nach \cite{Scheel1997}: Kugelbildung durch Kondensatorentladung (a);
+        Kontakt der Kugel mit dem Pad unter Kraft $F$ und Ultraschall (US) (b);
+        Wedge-Kontakt (c); Trennen des Drahtes (d).}
+    \label{fig:ball-wedge}
+\end{figure}
+
+Das Standardverfahren für Kontakte mit dünnem Golddraht ist das
+Ball/Wedge-Bonden (Abbildung~\ref{fig:ball-wedge}). Der Draht wird durch eine
+Bondkapillare geführt. Eine Kondensatorentladung schmilzt das überstehende
+Drahtende zu einer Kugel (FAB). Prozessparameter steuern die Kugelgröße
+innerhalb bestimmter Grenzen.
+
+\section{Zielsetzung}
+Beschreibe hier Forschungsfrage, Ziele und Umfang der Arbeit.
+}{%
 \chapter{Introduction}
 Electrical connections between a microelectronic chip, other electronic
 components, and package terminals are commonly established by wire bonding.
@@ -37,3 +79,4 @@ air ball (FAB). Process parameters control the ball size within certain limits.
 
 \section{Objectives}
 Describe the research question, objectives, and scope of the thesis here.
+}

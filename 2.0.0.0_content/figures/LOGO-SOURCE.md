@@ -2,7 +2,7 @@
 
 ## Active vector assets
 
-`h-brs-logo/color.svg`, `black.svg`, and `white.svg` are standalone transparent
+`h-brs-logo/color.svg`, `black.svg`, `white.svg`, and `cyan-white.svg` are standalone transparent
 vector files. Matching PDFs are used by LaTeX. These are locally derived assets,
 not separately downloaded official logo exports.
 
@@ -22,11 +22,14 @@ Palette variants:
 - `color`: RGB 11/161/226 symbols and solid black lettering.
 - `black`: all solid black, used for both gray cover presets.
 - `white`: all white, used for the blue cover.
+- `cyan-white`: RGB 11/161/226 symbols with white lettering, an additional
+  user-requested colour combination; this is a custom variant, not a separately
+  approved logo supplied by the manual.
 
 Each asset has the same transparent canvas (85 × 21.675 mm), with no background
 rectangle. The canvas includes padding around the artwork. Its upper-left
 corner is placed 20 mm from the left page edge and 6 mm from the top, leaving
-the visible mark about 10 mm below the top. The selected English department
+the visible mark about 10 mm below the top. The selected English or German department
 is separate editable text to the right, following PDF page 8 of the guide.
 Its portable sans-serif font is a substitute for Frutiger 45 Light; the outlined
 Frutiger lettering in the university logo remains unchanged.

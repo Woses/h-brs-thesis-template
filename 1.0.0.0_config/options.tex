@@ -1,6 +1,11 @@
 % !TeX root = ../main.tex
 % Formatting macros must be available before the main document class is selected.
 \input{1.0.0.0_config/style}
+% Defaults keep downloads made before these controls were introduced compatible.
+\providecommand{\ThesisLanguage}{en}
+\providecommand{\ThesisPlainPaper}{white}
+\providecommand{\ThesisCoverInk}{auto}
+\providecommand{\ThesisLogoVariant}{auto}
 % Runtime switch definitions. Editable choices live in thesis-config.tex.
 % Compiler selection belongs to the build tool/editor, not to LaTeX content.
 \newif\ifThesisTwoSided

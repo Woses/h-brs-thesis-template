@@ -5,7 +5,16 @@
     \usepackage[T1]{fontenc}
     \usepackage[utf8]{inputenc}
     \usepackage{lmodern}
+    \let\ThesisCDSansFamily\sfdefault
     \ifdefstring{\ThesisFontPreset}{termes}{\usepackage{tgtermes}}{}
+    \ifdefstring{\ThesisFontPreset}{times-new-roman}{\usepackage{tgtermes}%
+        \PackageWarningNoLine{thesis}{Times New Roman requires LuaLaTeX/XeLaTeX; using TeX Gyre Termes}}{}
+    \ifdefstring{\ThesisFontPreset}{arial}{\usepackage{tgheros}\renewcommand{\rmdefault}{qhv}%
+        \PackageWarningNoLine{thesis}{Arial requires LuaLaTeX/XeLaTeX; using TeX Gyre Heros}}{}
+    \ifdefstring{\ThesisFontPreset}{calibri}{\usepackage{carlito}\renewcommand{\rmdefault}{Crlt-TLF}%
+        \PackageWarningNoLine{thesis}{Calibri requires LuaLaTeX/XeLaTeX; using Carlito}}{}
+    % Preserve the independent CD department label, including with sans body fonts.
+    \let\sfdefault\ThesisCDSansFamily
 \else
     \usepackage{fontspec}
     % File names avoid dependence on operating-system font registration.
@@ -25,14 +34,33 @@
             ItalicFont=texgyretermes-italic.otf,
             BoldItalicFont=texgyretermes-bolditalic.otf]
     }{}
+    \newcommand{\ThesisSystemFont}[3]{%
+        \IfFontExistsTF{#1}{\setmainfont{#1}}{%
+            \PackageWarningNoLine{thesis}{#1 not installed; using #2}%
+            \setmainfont{#2}[#3]}}
+    \ifdefstring{\ThesisFontPreset}{arial}{\ThesisSystemFont{Arial}{texgyreheros-regular.otf}{
+        BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf}}{}
+    \ifdefstring{\ThesisFontPreset}{times-new-roman}{\ThesisSystemFont{Times New Roman}{texgyretermes-regular.otf}{
+        BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf}}{}
+    \ifdefstring{\ThesisFontPreset}{calibri}{\ThesisSystemFont{Calibri}{Carlito-Regular.ttf}{
+        BoldFont=Carlito-Bold.ttf,ItalicFont=Carlito-Italic.ttf,BoldItalicFont=Carlito-BoldItalic.ttf}}{}
 \fi
 \ifdefstring{\ThesisFontPreset}{sans}{\renewcommand{\familydefault}{\sfdefault}}{}
-\usepackage[english]{babel}
+\newif\ifThesisGerman
+\ifdefstring{\ThesisLanguage}{de}{\ThesisGermantrue}{}
+\ifThesisGerman
+    \usepackage[english,main=ngerman]{babel}
+\else
+    \usepackage[ngerman,main=english]{babel}
+\fi
+% German first, English second. Used only for supplied template text.
+\DeclareRobustCommand{\ThesisText}[2]{\ifThesisGerman#1\else#2\fi}
 \usepackage{geometry}
 \usepackage{graphicx}
 \usepackage{booktabs,array,longtable,tabularx}
 \usepackage{amsmath}
 \usepackage{siunitx}
+\ifThesisGerman\sisetup{locale=DE}\fi
 \usepackage{setspace}
 \usepackage{fancyhdr}
 \usepackage{caption}
@@ -44,3 +72,8 @@
     \usepackage[numbers,square]{natbib}
 }
 \usepackage[hidelinks]{hyperref}
+\ifThesisGerman
+    \pdfstringdefDisableCommands{\def\ThesisText#1#2{#1}}
+\else
+    \pdfstringdefDisableCommands{\def\ThesisText#1#2{#2}}
+\fi

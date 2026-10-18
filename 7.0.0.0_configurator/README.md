@@ -1,7 +1,7 @@
 # Thesis Setup Studio
 
-An offline HTML configurator for this thesis template. The entire interface is
-in English. It runs without npm, an account, a cloud service, or a TeX server.
+An offline HTML configurator for this thesis template, with an English/German
+button in the header. It runs without npm, an account, a cloud service, or a TeX server.
 
 ## Start locally
 
@@ -30,14 +30,29 @@ and does not store settings in localStorage. Use **Save preset** to retain them.
 ## Configure and export
 
 - Four colour palettes and both circle sizes; all six department choices.
+- Plain white, light-gray, or cyan backgrounds when circle artwork is disabled.
+  Cover lettering can be automatic, black, or white. Independent logo choices:
+  automatic, cyan/black, white/white, black/black, or cyan/white (symbol/lettering).
+- English/German interface, cover labels, department names, date formatting,
+  and supplied LaTeX example chapters/front matter. Template metadata translates
+  when it still matches a supplied example; custom entries remain unchanged.
+  Language is saved in the exported `.tex` and JSON preset. User-written thesis
+  content and original publication titles are not automatically translated.
 - Thesis title, author, type, degree, programme, university, submission date,
   examiners, and examination board chair. Blank date exports `\today`.
 - Two-sided layout and all existing optional sections, logo, and artwork.
-- Latin Modern serif/sans or TeX Gyre Termes body text, 10/11/12 pt,
-  single/1.15/one-and-a-half/double spacing, indented/spaced paragraphs.
+- Latin Modern serif/sans, TeX Gyre Termes, Arial, Times New Roman, or classic
+  Calibri body text, 10/11/12 pt, indented/spaced paragraphs.
+- Six ascending line-spacing multipliers: 1, 1.15, 1.25, 1.5, 1.75, 2.
+  Every value now uses `\setstretch`; the former special cases for 1.5/2 were
+  removed so intermediate choices have a consistent increasing effect.
 - Independent 15–45 mm page margins and three starting layout presets.
 - Numeric alphabetical, citation-order, abbreviated-author, or author–year
-  bibliography; BibTeX with natbib. These do not imply APA/IEEE compliance.
+  bibliography; plus author–year with initials (`abbrvnat`) and `et al.` for
+  three or more authors. `plainnat` also supports `et al.`; the additional preset
+  differs in bibliography given-name formatting. BibTeX with natbib; these
+  do not imply APA/IEEE compliance. Use `\citet*`/`\citep*` for a full author list
+  in author–year styles.
 - pdfLaTeX/LuaLaTeX/XeLaTeX and latexmk/direct helper selection.
 
 **Download .tex file** saves `thesis-config.tex`. Replace exactly this file:
@@ -67,11 +82,24 @@ or circle size, so use `main.tex` to apply all downloaded settings.
 ## Preview limits
 
 The right panel provides a live cover, an illustrative body/citation sample,
-and exact generated file contents. Browser font metrics and page breaks are
+and exact generated file contents. The text sample includes paragraphs, two
+list types, one/two/many-author citations, multiple sources, page citations,
+a table, an equation, and a matching sample bibliography. Invented sample
+references are explicitly identified. Browser font metrics and page breaks are
 approximate; the PDF remains the final reference. Text formatting affects the
 body; the university mark retains its outlined Frutiger. Math fonts retain
 existing settings. The degree and examiner cover fonts keep their explicit
 sizes; normal-size cover text follows the selected document base size.
+
+Arial, Times New Roman, and Calibri use the installed original with LuaLaTeX
+or XeLaTeX. With pdfLaTeX, or when the original is unavailable, the template
+uses TeX Gyre Heros, TeX Gyre Termes, or Carlito respectively and reports the
+substitution in the LaTeX log. Install those portable font packages through
+your TeX distribution. Exact originals require your own font installation;
+no Microsoft font files are included or downloaded. This also applies on
+Overleaf. The department uses its independent Latin Modern Sans font.
+See the [fontspec documentation](https://latex3.github.io/fontspec/) and
+[Carlito package documentation](https://ctan.org/pkg/carlito).
 
 A TeX runtime is not included in the site, so there is no live PDF compilation.
 Professor-specific requirements can be entered using the available controls;
@@ -92,7 +120,7 @@ must be **GitHub Actions**.
 
 `build_configurator.py` creates a self-contained `dist/` directory and
 `9.0.0.0_output/thesis-configurator-site.zip`. The ZIP contains `index.html` at
-its root, all JS/CSS, default settings, and the three logo SVGs. Relative asset
+its root, all JS/CSS, default settings, and the four logo SVGs. Relative asset
 paths support a GitHub Pages project subpath. No external CDN is used.
 
 For manual hosting elsewhere, upload the **contents** of `dist/` to the site's
@@ -115,11 +143,16 @@ python3 8.0.0.0_tools/verify_configurator_exports.py
 ```
 
 Core checks cover 48 palette/size/department combinations, invalid settings,
-TeX escaping, and single-configuration fixtures. Export checks compile isolated thesis copies
+15 plain-background/logo combinations, six spacing values, old JSON presets,
+localized dates, TeX escaping, and seven single-configuration fixtures. Export checks compile isolated thesis copies
 and check references and horizontal overflow. `--profiles review browser`
 checks a review preset and applies only the actual downloaded `.tex` file
 after browser QA.
+Use `--profiles browserGerman` to compile the actual German browser download.
 `--profiles authorYear --engines lualatex xelatex` checks Unicode engines.
+`--profiles germanArial germanTimes germanCalibri --engines pdflatex lualatex xelatex`
+checks the new fonts, German PDF text, and actual multi-author citations.
+Add `--portable-fonts` to simulate missing system fonts in isolated copies.
 
 Optional browser QA uses installed Chromium and Python's `websocket-client`:
 

@@ -27,8 +27,7 @@
 }
 % Automatic logo palette: color on white, white on blue, black on gray.
 % PDF variants contain transparent vector outlines extracted from the CD guide.
-\newcommand{\ThesisUniversityLogo}{%
-    \begingroup
+\newcommand{\SelectThesisLogoVariant}{%
         \def\LogoVariant{color}%
         \ifShowTitleBackground
             \ifCoverGrayscale
@@ -38,7 +37,15 @@
                     \def\LogoVariant{white}%
                 \fi
             \fi
+        \else
+            \ifdefstring{\ThesisPlainPaper}{gray}{\def\LogoVariant{black}}{}%
+            \ifdefstring{\ThesisPlainPaper}{cyan}{\def\LogoVariant{white}}{}%
         \fi
+        \ifdefstring{\ThesisLogoVariant}{auto}{}{\edef\LogoVariant{\ThesisLogoVariant}}%
+}
+\newcommand{\ThesisUniversityLogo}{%
+    \begingroup
+        \SelectThesisLogoVariant
         \includegraphics[width=85mm]{h-brs-logo/\LogoVariant.pdf}%
     \endgroup
 }
@@ -51,7 +58,8 @@
             \ifCoverGrayscale
                 #1%
             \else
-                {\setlength{\fboxsep}{2pt}\colorbox{ThesisCoverBlue}{\strut #1}}%
+                \ifdefstring{\ThesisCoverInk}{black}{#1}{%
+                    {\setlength{\fboxsep}{2pt}\colorbox{ThesisCoverBlue}{\strut #1}}}%
             \fi
         \else
             #1%
@@ -84,11 +92,20 @@
                             \colorlet{CoverText}{white}
                         \fi
                     \fi
-                    \fill[CoverPaper] (0,0) rectangle (\paperwidth,\paperheight);
-                    \DrawCoverCircles
                 \else
-                    \fill[white] (0,0) rectangle (\paperwidth,\paperheight);
+                    \colorlet{CoverPaper}{white}
+                    \ifdefstring{\ThesisPlainPaper}{gray}{\colorlet{CoverPaper}{ThesisCoverGray}}{}
+                    \ifdefstring{\ThesisPlainPaper}{cyan}{%
+                        \colorlet{CoverPaper}{ThesisCoverBlue}\colorlet{CoverText}{white}}{}
                 \fi
+                \ifdefstring{\ThesisCoverInk}{black}{\colorlet{CoverText}{black}}{}
+                \ifdefstring{\ThesisCoverInk}{white}{\colorlet{CoverText}{white}}{}
+                \fill[CoverPaper] (0,0) rectangle (\paperwidth,\paperheight);
+                \ifShowTitleBackground\DrawCoverCircles\fi
+                \SelectThesisLogoVariant
+                \colorlet{CoverLogoText}{black}
+                \ifdefstring{\LogoVariant}{white}{\colorlet{CoverLogoText}{white}}{}
+                \ifdefstring{\LogoVariant}{cyan-white}{\colorlet{CoverLogoText}{white}}{}
 
                 % Positions are measured from the bottom-left corner of A4.
                 % Fixed blocks follow the reference; keep metadata concise.
@@ -110,7 +127,7 @@
                     % CD guide PDF page 8: department beside the wordmark.
                     \ifShowDepartment
                         \node[anchor=north west, align=left, text width=77mm,
-                            font=\ThesisDepartmentFont] at (112,285.3)
+                            font=\ThesisDepartmentFont, text=CoverLogoText] at (112,285.3)
                             {\ThesisDepartmentHeading};
                     \fi
 
@@ -133,9 +150,9 @@
                     \node[anchor=north, text width=170mm, yshift=-3mm,
                         font=\normalfont\linespread{1}\selectfont]
                         at (thesisTitle.south) {
-                        {\small by}\\[2.5mm]
+                        {\small \ThesisText{von}{by}}\\[2.5mm]
                         {\fontsize{14}{17}\selectfont\textbf{\ThesisAuthor}}\\[3mm]
-                        {\small Submitted on \ThesisSubmissionDate}
+                        {\small \ThesisText{Abgegeben am}{Submitted on} \ThesisSubmissionDate}
                     };
 
                     % Introductory line lowered by 6 pt. The larger degree sits
@@ -144,23 +161,23 @@
                     \node[anchor=north, text width=180mm, yshift=\CoverDegreeShift]
                         at (105,86) {
                         \raisebox{-6pt}[\height][\depth]{%
-                            \small \CoverContrastText{In partial fulfilment of the requirements for the degree of}%
+                            \small \CoverContrastText{\ThesisText{Arbeit zur Erlangung des akademischen Grades}{In partial fulfilment of the requirements for the degree of}}%
                         }\\[9mm]
                         {\CoverDegreeFont\textbf{\ThesisDegree}}\\[1mm]
-                        {\small in}\\[1mm]
+                        {\small \ThesisText{im Studiengang}{in}}\\[1mm]
                         \textbf{\ThesisProgramme}
                     };
                     % Examiner details replace the standalone year at the foot.
                     \node[anchor=north, text width=80mm,
                         font=\normalfont\linespread{1}\CoverExaminerFont]
                         at (57,37) {
-                            First examiner:\\[2mm]
+                            \ThesisText{Erstprüfer:}{First examiner:}\\[2mm]
                             \textbf{\ThesisFirstExaminer}
                         };
                     \node[anchor=north, text width=80mm,
                         font=\normalfont\linespread{1}\CoverExaminerFont]
                         at (153,37) {
-                            Second examiner:\\[2mm]
+                            \ThesisText{Zweitprüfer:}{Second examiner:}\\[2mm]
                             \textbf{\ThesisSecondExaminer}
                         };
                 \end{scope}

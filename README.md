@@ -1,6 +1,6 @@
-# English Thesis Template
+# English / German Thesis Template
 
-An English A4 thesis template organised like the neighbouring Ersti-Heft project:
+An English/German A4 thesis template organised like the neighbouring Ersti-Heft project:
 numbered directories, a short `main.tex`, separate configuration, and modular content.
 
 **Online configurator:** [Thesis Setup Studio](https://woses.github.io/latex_Thesis_AnNa/).
@@ -49,7 +49,9 @@ To configure the template manually:
    citations, and build defaults. The labelled sections apply automatically.
 4. Build `main.tex` with one of the methods below.
 
-The active template, comments, and documentation are in English. The original
+The configurator's header button switches English/German interface and supplied
+template content. The choice is included in the single-file export. Comments
+and documentation remain English; user-written text is preserved. The original
 PDF, Word guidance, legacy style files, and original sources are preserved without
 translation in `0.0.0.0_resources`. Original publication titles and image artwork
 are retained. The full original project is in `original-template.zip`.
@@ -75,7 +77,13 @@ not change the document.** Change `true` to `false` (or back) in `thesis-config.
 - [x] White cover preset: `\UseWhiteCover` (see the four presets below)
 
 For example, `\ShowAppendixfalse` removes the appendix. All content remains
-available in its source file. The main text always uses English.
+available in its source file. `\ThesisLanguage` selects `en` or `de` for the
+supplied content, Babel headings, dates, and cover labels.
+
+The configurator also offers independent plain-cover background/text/logo
+colours, Arial/Times New Roman/Calibri (with documented portable substitutes),
+six ordered line spacings, and an author–year/`et al.` preset. Details and font
+requirements are in the [configurator guide](7.0.0.0_configurator/README.md).
 
 ## Cover variants
 
@@ -97,7 +105,8 @@ For example: `\UseDepartment{computer-science}`. Names follow the
 [current university overview](https://www.h-brs.de/en/hochschule), rather than
 the historical German names in the 2014 guide. The label is left-aligned to
 the right of the university wordmark, following PDF page 8 of the guide. Its
-colour follows the cover automatically. The text-only alternative also places
+colour follows the selected logo lettering. German department labels are used
+when `\ThesisLanguage` is `de`. The text-only alternative also places
 the university name and department in the header, leaving the centre empty.
 
 The label is editable LaTeX text, defined in `1.0.0.0_config/departments.tex`.
@@ -248,7 +257,7 @@ and [2014 design manual](https://www.designtagebuch.de/cd-manuals/HBRS_CD_Leitfa
 are archived in `0.0.0.0_resources/`. Geometry and lettering come from the
 original vector example; palette variants follow the guide, with the requested
 RGB cyan value used in the colour version.
-Its official bilingual wording remains unchanged within this English thesis.
+Its official bilingual wording remains unchanged in either document language.
 
 The previously requested oversized decorative circles, including the gray
 presets, are retained. This is not a claim of full corporate-design approval:
@@ -327,7 +336,9 @@ configuration, front matter, content, back matter, and bibliography directories
 at the ZIP root. Exclude `.git`, archived originals, tools, and generated output.
 Select `main.tex` as Main document and choose pdfLaTeX, LuaLaTeX, or XeLaTeX in
 the project settings. Use a recent TeX Live version with siunitx v3. No Python,
-shell escape, EPS conversion, or custom system fonts are required by this template.
+shell escape or EPS conversion is required. Portable fonts need no custom system
+installation; exact Arial, Times New Roman, or Calibri requires an available
+original font and LuaLaTeX/XeLaTeX. Otherwise the documented substitute is used.
 The project `latexmkrc` deliberately leaves compiler/output selection to Overleaf.
 See [compiler selection](https://www.overleaf.com/learn/latex/Choosing_a_LaTeX_Compiler)
 and [Overleaf's latexmkrc support](https://www.overleaf.com/learn/latex/Articles/How_to_use_latexmkrc_with_Overleaf).
@@ -348,9 +359,9 @@ The legacy `dissde`, `fancyunits`, and custom German BibTeX style are archived.
 The active template uses standard packages, `siunitx`, and the English `plain`
 BibTeX style. Unused PSTricks/psfrag dependencies were removed, image names now
 match case-sensitive filesystems, and repeated placeholder paragraphs were
-replaced with concise English guidance. Layout uses `geometry` and `fancyhdr`;
+replaced with concise bilingual guidance. Layout uses `geometry` and `fancyhdr`;
 chapter-opening pages have page numbers. Front matter uses Roman page numbers,
 and the main text and appendix share continuous Arabic numbering.
 
 Input PDF images remain versionable; generated PDFs and auxiliary files are
-ignored. No commit, push, deployment, or upload is part of this local refactor.
+ignored. The configurator is published through the GitHub Pages workflow.

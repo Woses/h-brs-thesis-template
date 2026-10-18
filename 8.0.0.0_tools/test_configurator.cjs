@@ -12,6 +12,22 @@ assert.throws(() => C.normalize({font:'arbitrary-tex'}, defaults));
 assert.throws(() => C.normalize({date:'2026-02-30'}, defaults));
 assert.throws(() => C.normalize({left:2}, defaults));
 assert.throws(() => C.normalize({title:''}, defaults));
+assert.throws(() => C.normalize({logoVariant:'../invalid'}, defaults));
+assert.throws(() => C.normalize({language:'xx'}, defaults));
+const legacy = {...defaults};
+for (const key of ['language','plainPaper','coverInk','logoVariant']) delete legacy[key];
+assert.equal(C.normalize({version:1}, legacy).language, 'en');
+assert.equal(C.dateLabel('2026-12-14', 'de'), '14. Dezember 2026');
+for (const plainPaper of ['white','gray','cyan']) for (const logoVariant of ['auto','color','white','black','cyan-white']) {
+  const s = {...defaults,background:false,plainPaper,logoVariant};
+  const appearance = C.appearance(s);
+  assert.equal(appearance.paper, {white:'#ffffff',gray:'#e6e6e6',cyan:'#0ba1e2'}[plainPaper]);
+  if(logoVariant !== 'auto') assert.equal(appearance.logo,logoVariant);
+  assert(C.files(s,data)['1.0.0.0_config/thesis-config.tex'].includes(`{\\ThesisLogoVariant}{${logoVariant}}`));
+}
+for (const spacing of ['1','1.15','1.25','1.5','1.75','2']) {
+  assert(C.files({...defaults,spacing},data)['1.0.0.0_config/thesis-config.tex'].includes(`{\\ThesisLineSpacing}{${spacing}}`));
+}
 for (const palette of Object.keys(C.palettes)) for (const circles of ['small','large']) for(const department of Object.keys(C.departments)) {
   const files = C.files({...defaults,palette,circles,department, background:false,showNotes:false},data);
   const options = files['1.0.0.0_config/thesis-config.tex'];
@@ -26,8 +42,11 @@ const fixtures = {
   default: defaults,
   authorYear: {...defaults,title:'A & B: 50% of bonds_1',font:'termes',citations:'author-year',date:'2026-12-14',circles:'large',palette:'blue',department:'social-policy'},
   review: {...defaults,font:'sans',fontSize:'11',citations:'numeric-order',spacing:'2',left:35,right:30,paragraphs:'spaced',showNotes:false,twoSided:false,logo:false,background:false,department:'none'},
-  abbreviated: {...defaults,fontSize:'10',citations:'numeric-abbreviated',spacing:'1.15'}
+  abbreviated: {...defaults,fontSize:'10',citations:'numeric-abbreviated',spacing:'1.15'},
+  germanArial: {...defaults,language:'de',font:'arial',citations:'author-year-etal',spacing:'1.25',background:false,plainPaper:'gray',logoVariant:'cyan-white',coverInk:'black',date:'2026-12-14'},
+  germanTimes: {...defaults,language:'de',font:'times-new-roman',spacing:'1.75',background:false,plainPaper:'cyan',logoVariant:'white',coverInk:'white'},
+  germanCalibri: {...defaults,language:'de',font:'calibri',citations:'author-year-etal',background:false,plainPaper:'white',logoVariant:'color'}
 };
 fs.mkdirSync('/tmp/thesis-config-fixtures',{recursive:true});
 for(const [name,state] of Object.entries(fixtures)) fs.writeFileSync('/tmp/thesis-config-fixtures/'+name+'.zip', C.zip(C.files(state,data)));
-console.log('Validated 48 cover/department combinations, TeX escaping, invalid imports, and four single-config fixtures.');
+console.log('Validated 48 cover/department combinations, 15 plain-cover/logo combinations, six spacing values, old presets, localization, escaping, and seven export fixtures.');

@@ -34,6 +34,11 @@ def main():
     defaults['date'] = ''  # Blank means LaTeX's compilation date (\today).
     date = command(metadata, 'ThesisSubmissionDate', r'\today')
     if date != r'\today':
+        # German dates use locale-independent numeric fields for round trips.
+        german_months = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember']
+        german = re.fullmatch(r'(\d{1,2})\. (' + '|'.join(german_months) + r') (\d{4})', date)
+        if german:
+            defaults['date'] = datetime(int(german[3]), german_months.index(german[2]) + 1, int(german[1])).date().isoformat()
         for pattern in ['%B %d, %Y', '%Y-%m-%d']:
             try:
                 defaults['date'] = datetime.strptime(date, pattern).date().isoformat()
@@ -48,24 +53,26 @@ def main():
     defaults['department'] = re.findall(r'^\\UseDepartment\{([^}]+)\}', metadata, re.M)[-1]
     defaults['engine'] = command(options, 'ThesisBuildEngine', 'pdflatex')
     defaults['runner'] = command(options, 'ThesisBuildRunner', 'latexmk')
+    for key, name, fallback in [('language','ThesisLanguage','en'),('plainPaper','ThesisPlainPaper','white'),('coverInk','ThesisCoverInk','auto'),('logoVariant','ThesisLogoVariant','auto')]:
+        defaults[key] = command(style, name, fallback)
     for key, name, fallback in [('font','ThesisFontPreset','latin-modern'),('fontSize','ThesisBaseFontSize','12pt'),('spacing','ThesisLineSpacing','1.5'),('paragraphs','ThesisParagraphStyle','indent')]:
         defaults[key] = command(style, name, fallback).removesuffix('pt') if key == 'fontSize' else command(style, name, fallback)
     for key in ['left', 'right', 'top', 'bottom']:
         defaults[key] = float(command(style, 'ThesisMargin' + key.title(), '25mm').removesuffix('mm'))
-    defaults['citations'] = {'plain': 'numeric-sorted', 'unsrt': 'numeric-order', 'abbrv': 'numeric-abbreviated', 'plainnat': 'author-year'}[command(style,'ThesisBibliographyStyle','plain')]
+    defaults['citations'] = {'plain': 'numeric-sorted', 'unsrt': 'numeric-order', 'abbrv': 'numeric-abbreviated', 'plainnat': 'author-year', 'abbrvnat': 'author-year-etal'}[command(style,'ThesisBibliographyStyle','plain')]
     data = {'version': 1, 'defaults': defaults}
     DESTINATION.mkdir(parents=True, exist_ok=True)
-    for name in ['index.html','styles.css','app.js','core.js']:
+    for name in ['index.html','styles.css','app.js','core.js','i18n.js']:
         shutil.copy2(SOURCE / name, DESTINATION / name)
     (DESTINATION / 'data.js').write_text('window.THESIS_SETUP_DATA = ' + json.dumps(data, ensure_ascii=False) + ';\n')
     (DESTINATION / '.nojekyll').touch()
     assets = DESTINATION / 'assets'
     assets.mkdir(exist_ok=True)
-    for name in ['color','black','white']:
+    for name in ['color','black','white','cyan-white']:
         shutil.copy2(ROOT / '2.0.0.0_content/figures/h-brs-logo' / (name + '.svg'), assets / (name + '.svg'))
     # Keep each deployed HTML document tied to matching JS, data, and CSS.
     html = (DESTINATION / 'index.html').read_text()
-    for name in ['data.js', 'core.js', 'app.js', 'styles.css']:
+    for name in ['data.js', 'core.js', 'i18n.js', 'app.js', 'styles.css']:
         digest = hashlib.sha256((DESTINATION / name).read_bytes()).hexdigest()[:12]
         html = html.replace('"' + name + '"', '"' + name + '?v=' + digest + '"')
     (DESTINATION / 'index.html').write_text(html)

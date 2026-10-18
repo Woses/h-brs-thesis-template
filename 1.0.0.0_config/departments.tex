@@ -9,8 +9,8 @@
 \newcommand{\DeclareThesisDepartment}[3]{%
     \@namedef{thesisdepartment@#1}{%
         \ShowDepartmenttrue
-        \renewcommand{\ThesisDepartment}{Department of #2}%
-        \renewcommand{\ThesisDepartmentHeading}{Department of\\#3}%
+        \renewcommand{\ThesisDepartment}{\ThesisText{Fachbereich}{Department of} #2}%
+        \renewcommand{\ThesisDepartmentHeading}{\ThesisText{Fachbereich}{Department of}\\#3}%
     }%
 }
 \newcommand{\UseDepartment}[1]{%
@@ -26,17 +26,20 @@
 }
 \makeatother
 
-\DeclareThesisDepartment{management-sciences}
-    {Management Sciences}{Management Sciences}
-\DeclareThesisDepartment{computer-science}
-    {Computer Science}{Computer Science}
-\DeclareThesisDepartment{engineering-communication}
-    {Engineering and Communication}{Engineering and\\Communication}
-\DeclareThesisDepartment{natural-sciences}
-    {Natural Sciences}{Natural Sciences}
-\DeclareThesisDepartment{social-policy}
-    {Social Policy and Social Security Studies}
-    {Social Policy and\\Social Security Studies}
+\ifThesisGerman
+    \DeclareThesisDepartment{management-sciences}{Wirtschaftswissenschaften}{Wirtschaftswissenschaften}
+    \DeclareThesisDepartment{computer-science}{Informatik}{Informatik}
+    \DeclareThesisDepartment{engineering-communication}
+        {Ingenieurwissenschaften und Kommunikation}{Ingenieurwissenschaften\\und Kommunikation}
+    \DeclareThesisDepartment{natural-sciences}{Angewandte Naturwissenschaften}{Angewandte\\Naturwissenschaften}
+    \DeclareThesisDepartment{social-policy}{Sozialpolitik und Soziale Sicherung}{Sozialpolitik und\\Soziale Sicherung}
+\else
+    \DeclareThesisDepartment{management-sciences}{Management Sciences}{Management Sciences}
+    \DeclareThesisDepartment{computer-science}{Computer Science}{Computer Science}
+    \DeclareThesisDepartment{engineering-communication}{Engineering and Communication}{Engineering and\\Communication}
+    \DeclareThesisDepartment{natural-sciences}{Natural Sciences}{Natural Sciences}
+    \DeclareThesisDepartment{social-policy}{Social Policy and Social Security Studies}{Social Policy and\\Social Security Studies}
+\fi
 
 % Editable sans-serif label, separate from the outlined official logo.
 % The CD guide specifies Frutiger 45 Light; Latin Modern Sans is the portable

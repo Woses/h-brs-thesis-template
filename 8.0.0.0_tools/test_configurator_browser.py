@@ -133,14 +133,52 @@ def main():
                 assert evaluate("document.getElementById('setting-title').value") == 'Imported thesis'
                 evaluate("setField('title','<img src=x onerror=alert(1)>')")
                 assert evaluate("document.querySelectorAll('#cover img').length") == 0
-                evaluate("document.getElementById('reset').click();document.querySelector('[data-view=cover]').click()")
+                evaluate("document.getElementById('reset').click();document.getElementById('language').click()")
+                assert evaluate('document.documentElement.lang') == 'de'
+                assert evaluate("document.getElementById('editor-heading').textContent") == 'Gestalte deine Arbeit.'
+                assert evaluate("document.getElementById('setting-title').value") == 'Mechanische Eigenschaften mikroelektronischer Drahtverbindungen'
+                assert evaluate("Array.from(document.querySelector('#setting-spacing').options).map(o=>o.value)") == ['1','1.15','1.25','1.5','1.75','2']
+                evaluate("setField('background',false);setField('plainPaper','gray')")
+                assert evaluate("document.querySelectorAll('#cover circle').length") == 0
+                assert evaluate("document.querySelector('#cover rect').getAttribute('fill')") == '#e6e6e6'
+                for variant in ['color','white','black','cyan-white']:
+                    evaluate("setField('logoVariant',%s)" % json.dumps(variant))
+                    assert evaluate("document.querySelector('#cover image').getAttribute('href')") == 'assets/' + variant + '.svg'
+                evaluate("setField('title','Meine eigene Arbeit');document.getElementById('language').click()")
+                assert evaluate("document.getElementById('setting-title').value") == 'Meine eigene Arbeit'
+                assert evaluate('document.documentElement.lang') == 'en'
+                evaluate("document.getElementById('language').click();setField('font','calibri');setField('spacing','1.25');setField('citations','author-year-etal');setField('date','2026-12-14');document.getElementById('tab-body').click()")
+                assert evaluate("document.querySelector('#body-paper').textContent.includes('Nguyen et al. (2025)')")
+                assert evaluate("document.querySelector('#body-paper').textContent.includes('Aufzählungen')")
+                assert evaluate("document.querySelectorAll('#body-paper ul li, #body-paper ol li').length") == 6
+                assert evaluate("document.querySelector('#body-paper table').rows.length") == 3
+                assert evaluate("document.querySelector('#body-paper').style.fontFamily.includes('Calibri')")
+                assert evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1')
+                assert evaluate("document.querySelector('#cover').textContent.includes('14. Dezember 2026')")
+                (downloads / 'thesis-config.tex').unlink()
+                evaluate("document.getElementById('download').click()")
+                for _ in range(100):
+                    if (downloads / 'thesis-config.tex').exists():
+                        break
+                    time.sleep(.1)
+                german_export = (downloads / 'thesis-config.tex').read_text()
+                for expected in ['{\\ThesisLanguage}{de}', '{\\ThesisFontPreset}{calibri}', '{\\ThesisBibliographyStyle}{abbrvnat}', '{\\ThesisPlainPaper}{gray}', '{\\ThesisLogoVariant}{cyan-white}', '14. Dezember 2026', 'Meine eigene Arbeit']:
+                    assert expected in german_export, expected
+                shutil.copy2(downloads / 'thesis-config.tex', OUTPUT / 'configurator-browser-german.tex')
+                with zipfile.ZipFile(OUTPUT / 'configurator-browser-german-export.zip', 'w') as overlay:
+                    overlay.writestr('1.0.0.0_config/thesis-config.tex', german_export)
+                (OUTPUT / 'configurator-german-text.png').write_bytes(base64.b64decode(call('Page.captureScreenshot', {'format':'png'})['data']))
+                evaluate("document.getElementById('tab-cover').click()")
                 call('Emulation.setDeviceMetricsOverride', {'width':390,'height':844,'deviceScaleFactor':1,'mobile':True})
                 assert evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1')
+                evaluate("document.getElementById('tab-body').click()")
+                assert evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1')
+                evaluate("document.getElementById('tab-cover').click()")
                 evaluate("document.querySelector('.preview-panel').scrollIntoView()")
                 (OUTPUT / 'configurator-mobile.png').write_bytes(base64.b64decode(call('Page.captureScreenshot', {'format':'png'})['data']))
                 assert not errors, errors
                 connection.close()
-                print('Browser QA passed: controls, invalid fields, single .tex download, JSON import, accessible preview tabs, header without logo, citations, escaping, desktop and mobile.')
+                print('Browser QA passed: DE/EN interface and template text, preserved user content, six ordered spacing values, four vector logos, plain background, new font/citations, lists/tables, actual EN/DE downloads, imports, validation, accessible tabs and mobile.')
             finally:
                 browser.terminate()
                 try:
