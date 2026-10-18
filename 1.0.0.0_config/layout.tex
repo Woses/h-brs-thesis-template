@@ -1,0 +1,30 @@
+% !TeX root = ../main.tex
+% A4 thesis layout, independent of the selected compiler.
+\geometry{left=\ThesisMarginLeft,right=\ThesisMarginRight,
+    top=\ThesisMarginTop,bottom=\ThesisMarginBottom,headheight=16pt}
+\ifdefstring{\ThesisLineSpacing}{1.5}{\onehalfspacing}{%
+    \ifdefstring{\ThesisLineSpacing}{2}{\doublespacing}{%
+        \setstretch{\ThesisLineSpacing}%
+    }%
+}
+\ifdefstring{\ThesisParagraphStyle}{spaced}{%
+    \setlength{\parindent}{0pt}\setlength{\parskip}{0.5\baselineskip}%
+}{}
+\raggedbottom
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\graphicspath{{2.0.0.0_content/figures/}}
+\DeclareGraphicsExtensions{.pdf,.png,.jpg,.jpeg}
+\captionsetup{font=small,labelfont=bf}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\thepage}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\quad #1}{}}
+\renewcommand{\headrulewidth}{0.2pt}
+\fancypagestyle{plain}{%
+    \fancyhf{}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+}
+\hypersetup{pdftitle={\ThesisTitle},pdfauthor={\ThesisAuthor}}

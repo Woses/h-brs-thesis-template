@@ -1,0 +1,77 @@
+name: Publish Thesis Setup Studio
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pages.yml'
+      - '7.0.0.0_configurator/**'
+      - '1.0.0.0_config/**'
+      - '2.0.0.0_content/figures/h-brs-logo/*.svg'
+      - '8.0.0.0_tools/build_configurator.py'
+      - '8.0.0.0_tools/test_configurator.cjs'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/pages.yml'
+      - '7.0.0.0_configurator/**'
+      - '1.0.0.0_config/**'
+      - '2.0.0.0_content/figures/h-brs-logo/*.svg'
+      - '8.0.0.0_tools/build_configurator.py'
+      - '8.0.0.0_tools/test_configurator.cjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and check the static configurator
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the thesis project
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      - name: Set up Node.js for export checks
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Build the standalone site
+        run: python3 8.0.0.0_tools/build_configurator.py
+      - name: Check JavaScript and configuration exports
+        run: |
+          node --check 7.0.0.0_configurator/app.js
+          node --check 7.0.0.0_configurator/core.js
+          node 8.0.0.0_tools/test_configurator.cjs
+      - name: Upload only the generated website
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: 7.0.0.0_configurator/dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Deploy the checked website
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
