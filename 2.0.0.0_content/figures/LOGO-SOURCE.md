@@ -43,7 +43,8 @@ Reproduce with `python3 8.0.0.0_tools/generate_logo.py` (requires `pdftocairo` a
 
 ## Original JPEG reference
 
-`h-brs-logo.jpg` remains unchanged as a reference (1000 × 400 pixels), downloaded
+`0.0.0.0_resources/h-brs-logo-reference.jpg` remains unchanged as a reference
+(1000 × 400 pixels), downloaded
 on 2026-10-18 from the official page's “Original (L)” link:
 
 - https://www.h-brs.de/de/seminararbeiten-praxisberichte-abschlussarbeiten

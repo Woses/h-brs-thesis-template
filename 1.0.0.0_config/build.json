@@ -1,4 +1,0 @@
-{
-    "engine": "pdflatex",
-    "runner": "latexmk"
-}

@@ -1,5 +1,7 @@
 # Thesis Setup Studio
 
+For a screenshot walkthrough, see the [main README](../README.md).
+
 An offline HTML configurator for this thesis template, with an English/German
 button in the header. It runs without npm, an account, a cloud service, or a TeX server.
 
@@ -179,3 +181,12 @@ It uses an isolated browser profile, tests controls/download/import/file views
 and mobile overflow, single-file downloads, large keyboard-accessible tabs,
 and absence of the header logo, and saves screenshots in `9.0.0.0_output/`. A restricted
 execution sandbox may need to allow Chromium and the LuaLaTeX font cache.
+
+To refresh the three tracked documentation screenshots from the live site, run:
+
+```sh
+python3 8.0.0.0_tools/test_configurator_browser.py --url https://woses.github.io/latex_Thesis_AnNa/ --readme-screenshots
+```
+
+This mode captures images into `6.0.0.0_documentation/screenshots/` instead of
+running QA. See the [screenshot guide](../6.0.0.0_documentation/README.md).
