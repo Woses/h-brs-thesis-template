@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Local Chromium QA for the offline configurator (needs websocket-client)."""
+"""Chromium QA and README screenshots for the configurator (needs websocket-client)."""
+import argparse
 import base64
 import json
 from pathlib import Path
@@ -17,6 +18,10 @@ URL = (ROOT / '7.0.0.0_configurator/dist/index.html').as_uri()
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--url', default=URL, help='Site URL; defaults to the locally generated site.')
+    parser.add_argument('--readme-screenshots', action='store_true', help='Capture documentation screenshots instead of running browser QA.')
+    args = parser.parse_args()
     chromium = shutil.which('chromium') or shutil.which('google-chrome')
     if not chromium:
         raise RuntimeError('Chromium is required for browser QA.')
@@ -28,7 +33,7 @@ def main():
             browser = subprocess.Popen([chromium, '--headless', '--no-sandbox', '--disable-gpu',
                 '--no-first-run', '--disable-background-networking', '--disable-sync',
                 '--remote-debugging-port=0', '--remote-allow-origins=*',
-                '--user-data-dir=' + str(profile), URL], stdout=log, stderr=log)
+                '--user-data-dir=' + str(profile), args.url], stdout=log, stderr=log)
             try:
                 for _ in range(100):
                     if (profile / 'DevToolsActivePort').exists():
@@ -67,6 +72,32 @@ def main():
                     if evaluate("!!document.querySelector('#setting-title') && document.querySelector('#cover').children.length > 2"):
                         break
                     time.sleep(.1)
+                if args.readme_screenshots:
+                    destination = ROOT / '6.0.0.0_documentation/screenshots'
+                    destination.mkdir(parents=True, exist_ok=True)
+                    call('Emulation.setDeviceMetricsOverride', {'width':1440, 'height':1150, 'deviceScaleFactor':1, 'mobile':False})
+
+                    def capture(name, selector=None):
+                        evaluate('document.fonts.ready')
+                        evaluate('new Promise(resolve => setTimeout(resolve, 350))')
+                        params = {'format':'png', 'captureBeyondViewport':bool(selector)}
+                        if selector:
+                            bounds = evaluate("(() => { const r=document.querySelector(%s).getBoundingClientRect(); return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height,scale:1}; })()" % json.dumps(selector))
+                            params['clip'] = bounds
+                        (destination / name).write_bytes(base64.b64decode(call('Page.captureScreenshot', params)['data']))
+
+                    # Keep screenshots reproducible and free of QA fixture text.
+                    evaluate("document.getElementById('reset').click();document.getElementById('tab-cover').click();window.scrollTo(0,0)")
+                    assert evaluate('document.documentElement.lang') == 'en'
+                    capture('configurator-cover.png')
+                    evaluate("""const style=document.getElementById('setting-citations');style.value='author-year-etal';style.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('tab-body').click();""")
+                    capture('configurator-text.png', '#body-stage')
+                    evaluate("""const target=document.getElementById('setting-environment');target.value='overleaf';target.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('setup-section').scrollIntoView();""")
+                    capture('configurator-overleaf.png', '#setup-section')
+                    assert not errors, errors
+                    connection.close()
+                    print('Captured three README screenshots from ' + args.url)
+                    return
                 assert evaluate("document.querySelectorAll('.palette-card').length") == 4
                 assert evaluate("document.querySelectorAll('.brand-symbol, .topbar svg, .topbar img').length") == 0
                 assert evaluate("Array.from(document.querySelectorAll('[role=tab]')).every(tab => tab.getBoundingClientRect().height >= 48)")

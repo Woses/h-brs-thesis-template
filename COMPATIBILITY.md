@@ -92,8 +92,8 @@ fail for that environmental reason.
 
 The active build uses relative, case-correct paths, UTF-8 sources, standard TeX
 packages, and TeX-distributed Latin Modern font files. It does not load the legacy
-German styles, PSTricks, psfrag, or EPS files. The EPS original is retained as a
-resource; use its existing PDF version if needed. Bibliography processing uses
+German styles, PSTricks, psfrag, or EPS files. The unused EPS and converted PDF
+remain preserved inside the original ZIP archive. Bibliography processing uses
 BibTeX and natbib, with `plain.bst` as the default. The configurator also offers
 `unsrt`, `abbrv`, and author-year `plainnat`/`abbrvnat`; these are generic styles, not
 certified APA/IEEE implementations. The required `siunitx` interface is version 3 (`\qty`,
