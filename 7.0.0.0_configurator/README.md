@@ -54,6 +54,14 @@ and does not store settings in localStorage. Use **Save preset** to retain them.
   do not imply APA/IEEE compliance. Use `\citet*`/`\citep*` for a full author list
   in author–year styles.
 - pdfLaTeX/LuaLaTeX/XeLaTeX and latexmk/direct helper selection.
+- Setup profiles for Overleaf, TeXstudio, VS Code/LaTeX Workshop, Texmaker,
+  or the command line, with separate TeX Live/MiKTeX/MacTeX preferences.
+  The bilingual guide follows the selected compiler/runner and provides
+  complete commands for Windows and Linux/macOS. On Overleaf, local runner
+  and distribution controls are disabled; its project settings select the engine.
+- A self-reported setup checklist saved in JSON presets. Configuration changes
+  clear the relevant completion marks. These marks do not claim automatic
+  detection or validation of a visitor's installed tools.
 
 **Download .tex file** saves `thesis-config.tex`. Replace exactly this file:
 
@@ -65,6 +73,13 @@ It contains the complete settings: typography, page layout, citations, cover,
 section switches, thesis details, department, and the Python helper's compiler
 and runner. The template applies its sections at the correct preamble stages;
 no other file needs replacing for subsequent configuration changes.
+The setup profile and local distribution preference are also recorded as
+informational macros/comments. They do not reconfigure an editor or install
+software. Checklists are kept only in the JSON preset, not the LaTeX document.
+
+The setup guide distinguishes local compiler tests from the user's confirmed
+Overleaf pdfLaTeX/TeX Live 2026 build. MiKTeX, MacTeX, and editor GUI integration
+are not marked as tested. See [compatibility results](../COMPATIBILITY.md).
 
 **One-time migration:** if you use the earlier four-file ZIP export, update the
 thesis template first. The new template includes the loader changes in

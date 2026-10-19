@@ -53,6 +53,8 @@ def main():
     defaults['department'] = re.findall(r'^\\UseDepartment\{([^}]+)\}', metadata, re.M)[-1]
     defaults['engine'] = command(options, 'ThesisBuildEngine', 'pdflatex')
     defaults['runner'] = command(options, 'ThesisBuildRunner', 'latexmk')
+    defaults['environment'] = command(options, 'ThesisBuildEnvironment', 'cli')
+    defaults['distribution'] = command(options, 'ThesisTeXDistribution', 'tex-live')
     for key, name, fallback in [('language','ThesisLanguage','en'),('plainPaper','ThesisPlainPaper','white'),('coverInk','ThesisCoverInk','auto'),('logoVariant','ThesisLogoVariant','auto')]:
         defaults[key] = command(style, name, fallback)
     for key, name, fallback in [('font','ThesisFontPreset','latin-modern'),('fontSize','ThesisBaseFontSize','12pt'),('spacing','ThesisLineSpacing','1.5'),('paragraphs','ThesisParagraphStyle','indent')]:

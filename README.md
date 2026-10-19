@@ -5,6 +5,8 @@ numbered directories, a short `main.tex`, separate configuration, and modular co
 
 **Online configurator:** [Thesis Setup Studio](https://woses.github.io/latex_Thesis_AnNa/).
 It provides a cover preview and downloadable settings for this template.
+The editor/setup section provides Overleaf, TeXstudio, VS Code, Texmaker and
+command-line profiles with compiler-specific instructions and a saved checklist.
 
 ## Project structure
 
@@ -342,7 +344,8 @@ original font and LuaLaTeX/XeLaTeX. Otherwise the documented substitute is used.
 The project `latexmkrc` deliberately leaves compiler/output selection to Overleaf.
 See [compiler selection](https://www.overleaf.com/learn/latex/Choosing_a_LaTeX_Compiler)
 and [Overleaf's latexmkrc support](https://www.overleaf.com/learn/latex/Articles/How_to_use_latexmkrc_with_Overleaf).
-Nothing has been uploaded.
+The user has confirmed a successful ZIP import and pdfLaTeX build on Overleaf
+with TeX Live 2026; see the recorded result in [COMPATIBILITY.md](COMPATIBILITY.md).
 
 **MiKTeX:** Install the packages listed in `packages.tex`, including Latin Modern
 fonts and siunitx v3. Use MiKTeX Console for package installation/updates. If latexmk
