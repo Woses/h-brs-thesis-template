@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Configure your H-BRS thesis locally, preview the cover, and download your LaTeX settings.">
-  <title>Thesis Setup Studio</title>
+  <title>H-BRS Thesis Template &amp; Configurator</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="data.js"></script><script defer src="core.js"></script><script defer src="i18n.js"></script><script defer src="app.js"></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#"><span>THESIS <b>SETUP STUDIO</b><small>LaTeX configuration workspace</small></span></a>
+    <a class="brand" href="#"><span>H-BRS <b>THESIS TEMPLATE</b><small>&amp; Configurator</small></span></a>
     <div class="header-actions"><button id="language" type="button" aria-label="Switch to German">Deutsch</button><span class="local-badge"><i></i> Runs in your browser</span><button id="download" class="primary">Download .tex file <span aria-hidden="true">↓</span></button></div>
   </header>
   <main class="workspace">
@@ -34,7 +34,7 @@
         <details open id="setup-section"><summary><span class="step">06</span><span>Editor & setup<small>Overleaf, local editors & compatibility</small></span></summary><div class="section-content"><div id="environment-fields"></div><div id="setup-guide" class="setup-guide"></div><fieldset><legend>Your setup checklist</legend><p class="hint">Tick these yourself after completing each step. These marks are saved in your JSON preset; they are not automatic compatibility tests.</p><div id="setup-checks"></div></fieldset></div></details>
       </form>
       <div id="status" class="status" role="status" aria-live="polite">Ready. Your files stay in this browser until you download them.</div>
-      <div class="export-info"><strong>One download. One file to replace.</strong><p>Download <code>thesis-config.tex</code> and replace the file with that name inside <code>1.0.0.0_config/</code>. Then compile <code>main.tex</code>.</p><p>Includes your cover, thesis details, document options, formatting, citations, and build settings.</p><p>Using the earlier ZIP-based template? Update the template once to enable single-file configuration. <a href="https://github.com/Woses/latex_Thesis_AnNa">Get the updated template ↗</a></p></div>
+      <div class="export-info"><strong>One download. One file to replace.</strong><p>Download <code>thesis-config.tex</code> and replace the file with that name inside <code>1.0.0.0_config/</code>. Then compile <code>main.tex</code>.</p><p>Includes your cover, thesis details, document options, formatting, citations, and build settings.</p><p>Using the earlier ZIP-based template? Update the template once to enable single-file configuration. <a href="https://github.com/Woses/h-brs-thesis-template">Get the updated template ↗</a></p></div>
     </section>
     <section class="preview-panel" aria-labelledby="preview-heading">
       <div class="preview-toolbar"><div><span class="eyebrow">LIVE PREVIEW</span><h2 id="preview-heading">Your next first impression.</h2></div><div class="preview-tabs" role="tablist" aria-label="Choose a preview"><button id="tab-cover" role="tab" aria-controls="cover-stage" data-view="cover" class="active" aria-selected="true" tabindex="0"><span>01</span> Cover</button><button id="tab-body" role="tab" aria-controls="body-stage" data-view="body" aria-selected="false" tabindex="-1"><span>02</span> Text & citations</button><button id="tab-files" role="tab" aria-controls="files-stage" data-view="files" aria-selected="false" tabindex="-1"><span>03</span> Configuration</button></div></div>

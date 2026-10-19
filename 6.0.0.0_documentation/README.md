@@ -18,7 +18,7 @@ the setup screenshot selects Overleaf.
 Requires Chromium and Python's `websocket-client`:
 
 ```sh
-python3 8.0.0.0_tools/test_configurator_browser.py --url https://woses.github.io/latex_Thesis_AnNa/ --readme-screenshots
+python3 8.0.0.0_tools/test_configurator_browser.py --url https://woses.github.io/h-brs-thesis-template/ --readme-screenshots
 ```
 
 For local captures, build the configurator and omit `--url`. The screenshot
