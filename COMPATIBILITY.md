@@ -10,7 +10,7 @@ A checked box records a completed test, not a general platform guarantee.
 | TeX Live 2025 + latexmk 4.87 | Passed | Passed | Passed |
 | TeX Live 2025 + direct compiler/BibTeX passes | Passed | Passed | Passed |
 | MiKTeX | Not run | Not run | Not run |
-| Overleaf | Not run | Not run | Not run |
+| Overleaf / TeX Live 2026 (user report, 2026-10-19) | Passed; logo version warning in supplied log | Not run | Not run |
 | TeXstudio GUI integration | Not run | Not run | Not run |
 
 - [x] Initial default document built to a 19-page PDF with all three engines
@@ -67,7 +67,16 @@ A checked box records a completed test, not a general platform guarantee.
   spacing choices, expanded lists/table/citation samples, desktop/mobile overflow.
 - [ ] MiKTeX: compile on an actual installation.
 - [ ] TeXstudio: verify Build & View and SyncTeX in the GUI.
-- [ ] Overleaf: upload later if desired and run a hosted build.
+- [x] Overleaf: user uploaded the ZIP and supplied a successful pdfLaTeX /
+  TeX Live 2026 log (19 pages, 396751 bytes, 2026-10-19). This confirms that
+  configuration, not every preset/compiler. The log contains a PDF 1.7 logo
+  inclusion warning against PDF 1.5 output. All four logo PDFs have now been
+  regenerated at PDF 1.5 and imported locally at that output level without
+  the warning. A repeat hosted build of the corrected assets remains unverified.
+- [x] Setup UI: Overleaf, TeXstudio, VS Code/LaTeX Workshop, Texmaker and CLI
+  profiles, separate TeX Live/MiKTeX/MacTeX preference, compiler-specific commands,
+  bilingual guidance, and self-reported checklist persisted in JSON. Editor
+  selection does not install tools or change external application settings.
 
 LuaLaTeX required permission to access its font cache outside the restricted
 execution sandbox. Builds passed with that access. A normal local installation
@@ -103,11 +112,13 @@ and Calibri presets require the installed original for exact output with
 LuaLaTeX/XeLaTeX; otherwise they use TeX Gyre Heros, TeX Gyre Termes, and Carlito.
 The same substitutes are always used with pdfLaTeX, with an explicit log warning.
 These font packages must be installed in the chosen distribution. Neither
-MiKTeX nor hosted Overleaf was tested for this update; font availability there
-must be checked in that environment.
+MiKTeX nor the Microsoft-font choices on hosted Overleaf were tested; font
+availability there must be checked in that environment. The supplied Overleaf
+log uses Latin Modern, not those optional fonts.
 
-Overleaf, MiKTeX, and TeXstudio compatibility is an assessment of these source
-requirements and their documented workflows, **not an executed platform test**.
+The Overleaf pdfLaTeX result above is based on the user's supplied build log.
+Other Overleaf configurations, MiKTeX, MacTeX, and editor GUI integration remain
+assessments of source requirements/workflows, **not executed platform tests**.
 Setup instructions and primary-source links are in [README.md](README.md).
 The [TeX Live guide](https://tug.org/texlive/doc/texlive-en/texlive-en.html)
 describes distribution and font-cache configuration.
@@ -120,6 +131,7 @@ From the repository root:
 python3 8.0.0.0_tools/build.py --all --check
 python3 8.0.0.0_tools/build.py --all --rebuild
 python3 8.0.0.0_tools/build.py --all --runner direct
+python3 8.0.0.0_tools/test_logo_pdf.py
 ```
 
 Reports in `9.0.0.0_output/` describe the last helper invocation. They are generated

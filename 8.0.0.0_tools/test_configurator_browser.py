@@ -86,6 +86,22 @@ def main():
                 assert evaluate("document.getElementById('download').disabled")
                 evaluate("setField('title','A & B_50% \\\\input{x}')")
                 assert not evaluate("document.getElementById('download').disabled")
+                evaluate("setField('environment','overleaf')")
+                assert evaluate("document.getElementById('setting-distribution').disabled && document.getElementById('setting-runner').disabled")
+                assert evaluate("document.getElementById('setup-guide').textContent.includes('User-confirmed: Overleaf')")
+                for environment in ['texstudio','vscode','texmaker','cli']:
+                    evaluate("setField('environment',%s);setField('engine','xelatex')" % json.dumps(environment))
+                    assert evaluate("document.getElementById('setup-guide').textContent.includes('xelatex')")
+                    assert not evaluate("document.getElementById('setting-distribution').disabled")
+                evaluate("setField('environment','texstudio');setField('distribution','miktex');setField('runner','direct')")
+                guide = evaluate("document.getElementById('setup-guide').textContent")
+                assert 'bibtex main' in guide and 'py -3' in guide and 'has not been tested' in guide
+                evaluate("setField('setupPdf',true);setField('setupConfig',true)")
+                evaluate("setField('engine','pdflatex')")
+                assert not evaluate("document.getElementById('setting-setupPdf').checked || document.getElementById('setting-setupConfig').checked")
+                evaluate("setField('runner','latexmk')")
+                assert evaluate("document.getElementById('setup-guide').textContent.includes('latexmk needs Perl')")
+                evaluate("setField('environment','overleaf');setField('setupToolchain',true)")
                 evaluate("""document.querySelector('[name=palette][value=blue]').click();
                     document.querySelector('[name=circles][value=large]').click();
                     setField('department','social-policy');setField('date','2026-12-14');
@@ -101,6 +117,7 @@ def main():
                 assert '\\textbackslash{}input\\{x\\}' in metadata, metadata
                 assert '{plainnat}' in metadata and '{termes}' in metadata
                 assert '\\UseBlueCover' in metadata and '\\UseLargeCoverCircles' in metadata
+                assert '{\\ThesisBuildEnvironment}{overleaf}' in metadata
                 shutil.copy2(downloads / 'thesis-config.tex', OUTPUT / 'configurator-browser-export.tex')
                 # The compile test applies only the real downloaded .tex file.
                 with zipfile.ZipFile(OUTPUT / 'configurator-browser-export.zip', 'w') as overlay:
@@ -112,6 +129,7 @@ def main():
                     time.sleep(.1)
                 preset = json.loads((downloads / 'thesis-setup.json').read_text())
                 assert preset['palette'] == 'blue' and preset['circles'] == 'large'
+                assert preset['environment'] == 'overleaf' and preset['setupToolchain']
                 evaluate("""document.querySelector('[data-view=files]').click();
                     const select=document.getElementById('file-select');
                     select.value='1.0.0.0_config/thesis-config.tex'; select.dispatchEvent(new Event('change'))""")
@@ -131,10 +149,14 @@ def main():
                         break
                     time.sleep(.1)
                 assert evaluate("document.getElementById('setting-title').value") == 'Imported thesis'
+                assert evaluate("document.getElementById('setting-environment').value") == 'overleaf'
+                assert evaluate("document.getElementById('setting-setupToolchain').checked")
                 evaluate("setField('title','<img src=x onerror=alert(1)>')")
                 assert evaluate("document.querySelectorAll('#cover img').length") == 0
                 evaluate("document.getElementById('reset').click();document.getElementById('language').click()")
                 assert evaluate('document.documentElement.lang') == 'de'
+                evaluate("setField('environment','overleaf')")
+                assert evaluate("document.getElementById('setup-guide').textContent.includes('Vom Nutzer bestätigt')")
                 assert evaluate("document.getElementById('editor-heading').textContent") == 'Gestalte deine Arbeit.'
                 assert evaluate("document.getElementById('setting-title').value") == 'Mechanische Eigenschaften mikroelektronischer Drahtverbindungen'
                 assert evaluate("Array.from(document.querySelector('#setting-spacing').options).map(o=>o.value)") == ['1','1.15','1.25','1.5','1.75','2']
@@ -176,9 +198,12 @@ def main():
                 evaluate("document.getElementById('tab-cover').click()")
                 evaluate("document.querySelector('.preview-panel').scrollIntoView()")
                 (OUTPUT / 'configurator-mobile.png').write_bytes(base64.b64decode(call('Page.captureScreenshot', {'format':'png'})['data']))
+                evaluate("setField('environment','texstudio');setField('distribution','miktex');setField('runner','direct');document.getElementById('setup-section').scrollIntoView()")
+                assert evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1')
+                (OUTPUT / 'configurator-mobile-setup.png').write_bytes(base64.b64decode(call('Page.captureScreenshot', {'format':'png'})['data']))
                 assert not errors, errors
                 connection.close()
-                print('Browser QA passed: DE/EN interface and template text, preserved user content, six ordered spacing values, four vector logos, plain background, new font/citations, lists/tables, actual EN/DE downloads, imports, validation, accessible tabs and mobile.')
+                print('Browser QA passed: five setup profiles, compiler-specific commands, checklist persistence/reset, hosted/local controls, DE/EN, actual downloads, imports, validation, accessible tabs and mobile layouts.')
             finally:
                 browser.terminate()
                 try:

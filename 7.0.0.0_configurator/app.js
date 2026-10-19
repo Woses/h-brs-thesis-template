@@ -49,7 +49,7 @@
     ['date', 'Submission date', 'date'], ['firstExaminer', 'First examiner'], ['secondExaminer', 'Second examiner'], ['boardChair', 'Examination board chair']
   ];
   function buildControls() {
-    for (const id of ['palettes', 'appearance-fields', 'metadata-fields', 'feature-fields', 'style-fields', 'margin-fields', 'build-fields']) $(id).replaceChildren();
+    for (const id of ['palettes', 'appearance-fields', 'metadata-fields', 'feature-fields', 'style-fields', 'margin-fields', 'build-fields', 'environment-fields', 'setup-checks']) $(id).replaceChildren();
     for (const [key, palette] of Object.entries(C.palettes)) {
       const label = el('label', 'palette-card'), input = el('input'), art = el('div', 'palette-art');
       input.type = 'radio'; input.name = 'palette'; input.value = key; input.dataset.key = 'palette';
@@ -78,6 +78,63 @@
     field('build-fields', 'citations', 'Citation & bibliography style', { 'numeric-sorted': 'Numeric · alphabetical bibliography (plain)', 'numeric-order': 'Numeric · order of citation (unsrt)', 'numeric-abbreviated': 'Numeric · abbreviated first names (abbrv)', 'author-year': 'Author–year · alphabetical (plainnat)', 'author-year-etal': 'Author–year · et al. / initials (abbrvnat)' }, 'BibTeX + natbib. The et al. preset shortens citations with three or more authors and abbreviates given names in the bibliography.');
     field('build-fields', 'engine', 'LaTeX compiler', { pdflatex: 'pdfLaTeX', lualatex: 'LuaLaTeX', xelatex: 'XeLaTeX' });
     field('build-fields', 'runner', 'Build method', { latexmk: 'latexmk · automatic passes', direct: 'Direct compiler + BibTeX' }, 'Applies to the Python helper. Choose the compiler separately in Overleaf or TeXstudio.');
+    field('environment-fields', 'environment', 'Where will you compile?', C.environments);
+    field('environment-fields', 'distribution', 'Local TeX distribution', C.distributions, 'An editor uses a TeX distribution. Overleaf provides its own TeX Live; this local selection does not change Overleaf.');
+    for (const [key, label] of [
+      ['setupToolchain', 'Project imported or local TeX tools installed'], ['setupCompiler', 'Compiler selected in the editor'],
+      ['setupConfig', 'Downloaded configuration replaced'], ['setupPdf', 'PDF and references checked after a full build']
+    ]) toggle('setup-checks', key, label);
+  }
+  function renderSetup() {
+    const s = state, guide = $('setup-guide'), hosted = s.environment === 'overleaf';
+    const compiler = {pdflatex:'pdfLaTeX',lualatex:'LuaLaTeX',xelatex:'XeLaTeX'}[s.engine];
+    guide.replaceChildren();
+    $('setting-distribution').disabled = hosted;
+    $('setting-runner').disabled = hosted;
+    guide.append(el('h3', '', t(C.environments[s.environment])));
+    const steps = hosted ? [
+      'Import the template ZIP into Overleaf, keeping main.tex at the project root.',
+      'Replace 1.0.0.0_config/thesis-config.tex with your download.',
+      'Open project settings and select main.tex as the main document.',
+      'Select the compiler shown below in the project settings, then recompile.'
+    ] : s.environment === 'texstudio' ? [
+      'Install the selected TeX distribution and open main.tex in TeXstudio.',
+      'Replace 1.0.0.0_config/thesis-config.tex with your download.',
+      'In Options → Configure TeXstudio → Build, select the matching default compiler and BibTeX as the bibliography tool.',
+      'Use Build & View. If bibliography passes are missing, run the complete build command below.'
+    ] : s.environment === 'texmaker' ? [
+      'Install the selected TeX distribution and open main.tex in Texmaker.',
+      'Replace 1.0.0.0_config/thesis-config.tex with your download.',
+      'In Options → Configure Texmaker → Commands / Quick Build, select the matching compiler and a BibTeX build sequence.',
+      'Run Quick Build or the complete build command below.'
+    ] : s.environment === 'vscode' ? [
+      'Install the selected TeX distribution and the LaTeX Workshop extension, then open the project folder in VS Code.',
+      'Replace 1.0.0.0_config/thesis-config.tex with your download.',
+      'Open main.tex and choose a build recipe that uses the selected compiler and BibTeX.',
+      'Alternatively, run the complete build command below in the integrated terminal.'
+    ] : [
+      'Install the selected TeX distribution and open a terminal in the project root.',
+      'Replace 1.0.0.0_config/thesis-config.tex with your download.',
+      'Run one of the complete build commands below.'
+    ];
+    const list = el('ol'); for (const step of steps) list.append(el('li', '', t(step))); guide.append(list);
+    guide.append(el('p', 'setup-compiler', t('Selected compiler') + ': ' + compiler));
+    guide.append(el('p', 'hint', t('The downloaded configuration cannot switch the compiler in an editor or in Overleaf. Set it there as well.')));
+    if (hosted) {
+      guide.append(el('p', 'compatibility-result', t('User-confirmed: Overleaf, pdfLaTeX, TeX Live 2026, 19 October 2026. The supplied log produced a 19-page PDF. Other configurations were not tested on Overleaf.')));
+    } else {
+      guide.append(el('p', 'compatibility-result', t(s.distribution === 'tex-live' ? 'Locally tested: TeX Live 2025 with pdfLaTeX, LuaLaTeX and XeLaTeX. Editor GUI integration was not tested.' : 'This distribution and editor combination has not been tested here. Complete your own build and checklist.')));
+      const commands = [
+        ['Linux / macOS · Python', `python3 8.0.0.0_tools/build.py --engine ${s.engine} --runner ${s.runner}`],
+        ['Windows · Python', `py -3 8.0.0.0_tools/build.py --engine ${s.engine} --runner ${s.runner}`],
+        ['Without Python', s.runner === 'latexmk' ? `latexmk ${{pdflatex:'-pdf',lualatex:'-lualatex',xelatex:'-xelatex'}[s.engine]} -synctex=1 -interaction=nonstopmode -halt-on-error main.tex` : `${s.engine} -synctex=1 -interaction=nonstopmode -halt-on-error main.tex\nbibtex main\n${s.engine} -synctex=1 -interaction=nonstopmode -halt-on-error main.tex\n${s.engine} -synctex=1 -interaction=nonstopmode -halt-on-error main.tex`]
+      ];
+      for (const [label, command] of commands) guide.append(el('h4', '', t(label)), el('pre', 'setup-command', command));
+      if (s.distribution === 'miktex' && s.runner === 'latexmk') guide.append(el('p', 'hint', t('MiKTeX: latexmk needs Perl. If Perl is unavailable, select the direct compiler + BibTeX build method.')));
+    }
+    if (['arial','times-new-roman','calibri'].includes(s.font)) guide.append(el('p', 'hint', t(hosted ? 'Overleaf font availability differs from your computer. Selecting LuaLaTeX or XeLaTeX does not install Microsoft fonts; missing originals use the documented substitutes.' : 'Exact Microsoft fonts require an installed original and LuaLaTeX/XeLaTeX. With pdfLaTeX or a missing font, the documented substitute is used.')));
+    const docs = {overleaf:['Overleaf settings','https://www.overleaf.com/learn/latex/Choosing_a_LaTeX_Compiler'], texstudio:['TeXstudio configuration','https://texstudio-org.github.io/configuration.html'], vscode:['LaTeX Workshop documentation','https://github.com/James-Yu/LaTeX-Workshop/wiki/Compile'], texmaker:['Texmaker manual','https://www.xm1math.net/texmaker/doc.html'], cli:['TeX Live documentation','https://tug.org/texlive/doc.html']}[s.environment];
+    const link = el('a', '', t(docs[0])); link.href = docs[1]; link.target = '_blank'; link.rel = 'noopener noreferrer'; guide.append(link);
   }
   function translateInterface() {
     document.documentElement.lang = state.language;
@@ -209,7 +266,7 @@
     $('file-content').textContent = generated[$('file-select').value];
   }
   function render() {
-    generated = C.files(state, data); renderCover(); renderBody(); renderFiles();
+    generated = C.files(state, data); renderCover(); renderBody(); renderFiles(); renderSetup();
     $('download').disabled = false;
   }
   $('settings').addEventListener('input', event => {
@@ -220,14 +277,20 @@
       document.querySelectorAll('[data-key]').forEach(control => {
         if (control.type !== 'radio' || control.checked) candidate[control.dataset.key] = control.type === 'checkbox' ? control.checked : control.value;
       });
+      if (!C.setupChecks.includes(key)) {
+        candidate.setupConfig = false; candidate.setupPdf = false;
+        if (['environment','distribution','engine','runner'].includes(key)) candidate.setupCompiler = false;
+        if (['environment','distribution'].includes(key)) candidate.setupToolchain = false;
+      }
       state = C.normalize(candidate, data.defaults);
-      $('format-preset').value = ''; render(); status('Preview updated. Download to apply these settings to your thesis.');
+      for (const name of C.setupChecks) $('setting-' + name).checked = state[name];
+      $('format-preset').value = ''; render(); status(C.setupChecks.includes(key) ? 'Checklist updated. Save a preset to keep your progress.' : 'Preview updated. Download to apply these settings to your thesis.');
     } catch (error) { $('download').disabled = true; status(errorText(error), true); }
   });
   $('format-preset').addEventListener('change', event => {
     const presets = { standard: { fontSize: '12', spacing: '1.5', left: 25, right: 25, top: 25, bottom: 25 }, compact: { fontSize: '11', spacing: '1.15', left: 25, right: 25, top: 25, bottom: 25 }, review: { fontSize: '12', spacing: '2', left: 35, right: 25, top: 25, bottom: 25 } };
     if (!presets[event.target.value]) return;
-    state = C.normalize({ ...state, ...presets[event.target.value] }, data.defaults); syncControls(); render(); status('Formatting preset applied. You can adjust every value.');
+    state = C.normalize({ ...state, ...presets[event.target.value], setupConfig: false, setupPdf: false }, data.defaults); syncControls(); render(); status('Formatting preset applied. You can adjust every value.');
   });
   function download(name, content, type) {
     const url = URL.createObjectURL(new Blob([content], { type })), link = el('a');
@@ -258,6 +321,7 @@
   $('language').addEventListener('click', () => {
     if ($('download').disabled) { status('Please correct the invalid field first.', true); return; }
     state.language = state.language === 'de' ? 'en' : 'de';
+    state.setupConfig = false; state.setupPdf = false;
     translateMetadata(state.language); translateInterface(); render(); status('Language changed. Template text was translated; your own entries were preserved.');
   });
   $('file-select').addEventListener('change', () => $('file-content').textContent = generated[$('file-select').value]);

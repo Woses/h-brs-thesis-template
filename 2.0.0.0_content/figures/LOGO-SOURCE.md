@@ -5,6 +5,8 @@
 `h-brs-logo/color.svg`, `black.svg`, `white.svg`, and `cyan-white.svg` are standalone transparent
 vector files. Matching PDFs are used by LaTeX. These are locally derived assets,
 not separately downloaded official logo exports.
+All four PDFs target PDF 1.5 to avoid the inclusion-version warning reported
+with Overleaf's pdfLaTeX output. Their transparent vector artwork is retained.
 
 Source: `0.0.0.0_resources/h-brs-corporate-design-2014.pdf`, PDF page 7
 (printed page 05), approved black logo at the upper left.

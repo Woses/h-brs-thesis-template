@@ -14,9 +14,25 @@ assert.throws(() => C.normalize({left:2}, defaults));
 assert.throws(() => C.normalize({title:''}, defaults));
 assert.throws(() => C.normalize({logoVariant:'../invalid'}, defaults));
 assert.throws(() => C.normalize({language:'xx'}, defaults));
+assert.throws(() => C.normalize({environment:'unsupported-editor'}, defaults));
+assert.throws(() => C.normalize({distribution:'arbitrary-tex'}, defaults));
+assert.throws(() => C.normalize({setupPdf:'true'}, defaults));
 const legacy = {...defaults};
-for (const key of ['language','plainPaper','coverInk','logoVariant']) delete legacy[key];
+for (const key of ['language','plainPaper','coverInk','logoVariant','environment','distribution',...C.setupChecks]) delete legacy[key];
 assert.equal(C.normalize({version:1}, legacy).language, 'en');
+assert.equal(C.normalize({version:1}, legacy).environment, 'cli');
+assert.equal(C.normalize({version:1}, legacy).setupPdf, false);
+for (const environment of Object.keys(C.environments)) for (const distribution of Object.keys(C.distributions)) for (const engine of ['pdflatex','lualatex','xelatex']) {
+  const entries = C.files({...defaults,environment,distribution,engine,setupPdf:true},data);
+  const config = entries['1.0.0.0_config/thesis-config.tex'];
+  assert(config.includes(`{\\ThesisBuildEnvironment}{${environment}}`));
+  assert(config.includes(`{\\ThesisTeXDistribution}{${distribution}}`));
+  assert(config.includes(`{\\ThesisBuildEngine}{${engine}}`));
+  assert(!config.includes('setupPdf'));
+  const preset = C.normalize(JSON.parse(entries['thesis-setup.json']),data.defaults);
+  assert.equal(preset.environment,environment);
+  assert.equal(preset.setupPdf,true);
+}
 assert.equal(C.dateLabel('2026-12-14', 'de'), '14. Dezember 2026');
 for (const plainPaper of ['white','gray','cyan']) for (const logoVariant of ['auto','color','white','black','cyan-white']) {
   const s = {...defaults,background:false,plainPaper,logoVariant};
@@ -49,4 +65,4 @@ const fixtures = {
 };
 fs.mkdirSync('/tmp/thesis-config-fixtures',{recursive:true});
 for(const [name,state] of Object.entries(fixtures)) fs.writeFileSync('/tmp/thesis-config-fixtures/'+name+'.zip', C.zip(C.files(state,data)));
-console.log('Validated 48 cover/department combinations, 15 plain-cover/logo combinations, six spacing values, old presets, localization, escaping, and seven export fixtures.');
+console.log('Validated 45 environment/distribution/compiler combinations, checklist JSON round trips, 48 covers, 15 plain covers, spacing, localization, escaping and seven export fixtures.');

@@ -79,7 +79,8 @@ def main():
         ET.indent(root)
         target = OUTPUT / f'{name}.svg'
         ET.ElementTree(root).write(target, encoding='utf-8', xml_declaration=True)
-        subprocess.run(['rsvg-convert', '--format=pdf', '--output',
+        # pdfTeX/Overleaf may target PDF 1.5; keep included artwork at that level.
+        subprocess.run(['rsvg-convert', '--format=pdf1.5', '--output',
                         str(OUTPUT / f'{name}.pdf'), str(target)], check=True)
         print(f'Generated {target.name} and {name}.pdf ({glyph_count} outlined glyphs)')
 
