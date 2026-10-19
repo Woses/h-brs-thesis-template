@@ -37,7 +37,7 @@ window.ThesisI18n = {
     'Exact Microsoft fonts require an installed original and LuaLaTeX/XeLaTeX. With pdfLaTeX or a missing font, the documented substitute is used.': 'Für Microsoft-Originalschriften brauchst du die installierte Schrift und LuaLaTeX/XeLaTeX. Mit pdfLaTeX oder bei fehlender Schrift wird die dokumentierte Ersatzschrift verwendet.',
     'Overleaf settings': 'Overleaf-Einstellungen', 'TeXstudio configuration': 'TeXstudio-Konfiguration',
     'LaTeX Workshop documentation': 'LaTeX-Workshop-Dokumentation', 'Texmaker manual': 'Texmaker-Handbuch', 'TeX Live documentation': 'TeX-Live-Dokumentation',
-    'LaTeX configuration workspace': 'LaTeX-Konfiguration',
+    '& Configurator': '& Konfigurator',
     'Runs in your browser': 'Läuft in deinem Browser',
     'Download .tex file': '.tex-Datei herunterladen',
     'YOUR DOCUMENT, YOUR SETTINGS': 'DEIN DOKUMENT, DEINE EINSTELLUNGEN',

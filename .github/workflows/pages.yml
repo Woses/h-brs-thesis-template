@@ -1,4 +1,4 @@
-name: Publish Thesis Setup Studio
+name: "Publish H-BRS Thesis Template & Configurator"
 
 on:
   push:

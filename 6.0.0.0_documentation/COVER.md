@@ -1,6 +1,6 @@
 # Cover configuration
 
-Use the [online configurator](https://woses.github.io/latex_Thesis_AnNa/) for a
+Use the [online configurator](https://woses.github.io/h-brs-thesis-template/) for a
 live preview, or edit `1.0.0.0_config/thesis-config.tex`. All examples below are
 run from the repository root. Compile `main.tex` to apply your configuration.
 

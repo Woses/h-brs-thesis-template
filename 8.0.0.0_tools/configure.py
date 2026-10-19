@@ -23,7 +23,7 @@ def main():
     try:
         with ThreadingHTTPServer(('127.0.0.1', args.port), handler) as server:
             url = 'http://127.0.0.1:' + str(server.server_port) + '/'
-            print('\nThesis Setup Studio: ' + url + '\nPress Ctrl+C to stop.', flush=True)
+            print('\nH-BRS Thesis Template & Configurator: ' + url + '\nPress Ctrl+C to stop.', flush=True)
             if not args.no_open:
                 webbrowser.open(url)
             server.serve_forever()

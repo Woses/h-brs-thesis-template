@@ -1,16 +1,16 @@
-# English / German Thesis Template
+# H-BRS Thesis Template & Configurator
 
 An A4 LaTeX thesis template with configurable covers, typography, citations and
-optional document sections. Set it up visually in **[Thesis Setup Studio](https://woses.github.io/latex_Thesis_AnNa/)**,
+optional document sections. Set it up visually in **[H-BRS Thesis Template & Configurator](https://woses.github.io/h-brs-thesis-template/)**,
 then compile the thesis in Overleaf or your local editor.
 
-![Thesis Setup Studio on GitHub Pages, with cover controls on the left and the live cover preview on the right](6.0.0.0_documentation/screenshots/configurator-cover.png)
+![H-BRS Thesis Template & Configurator on GitHub Pages, with cover controls on the left and the live cover preview on the right](6.0.0.0_documentation/screenshots/configurator-cover.png)
 
 ## From the configurator to your PDF
 
 1. **Download or clone this repository.** It contains the complete LaTeX template.
    The configurator download contains your settings, so you need the template too.
-2. **Open [the configurator](https://woses.github.io/latex_Thesis_AnNa/).** Choose
+2. **Open [the configurator](https://woses.github.io/h-brs-thesis-template/).** Choose
    English or German with the header button. Select a cover, circle size,
    department and logo variant, then enter your title, name and examiners.
 3. **Set the document style.** Select optional sections, font, margins, line

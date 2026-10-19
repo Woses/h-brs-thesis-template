@@ -1,4 +1,4 @@
-# Thesis Setup Studio
+# H-BRS Thesis Template & Configurator
 
 For a screenshot walkthrough, see the [main README](../README.md).
 
@@ -124,7 +124,7 @@ there is no automatic institutional or style-guide certification.
 
 ## Static hosting / GitHub Pages
 
-Online: **https://woses.github.io/latex_Thesis_AnNa/**
+Online: **https://woses.github.io/h-brs-thesis-template/**
 
 The repository's `.github/workflows/pages.yml` builds and checks the site on
 relevant pushes to `main`, then deploys the generated `dist/` directory through
@@ -185,7 +185,7 @@ execution sandbox may need to allow Chromium and the LuaLaTeX font cache.
 To refresh the three tracked documentation screenshots from the live site, run:
 
 ```sh
-python3 8.0.0.0_tools/test_configurator_browser.py --url https://woses.github.io/latex_Thesis_AnNa/ --readme-screenshots
+python3 8.0.0.0_tools/test_configurator_browser.py --url https://woses.github.io/h-brs-thesis-template/ --readme-screenshots
 ```
 
 This mode captures images into `6.0.0.0_documentation/screenshots/` instead of
