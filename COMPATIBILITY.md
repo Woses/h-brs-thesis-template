@@ -88,7 +88,7 @@ fail for that environmental reason.
 
 - [x] Both circle sizes built with pdfLaTeX in all four palettes (eight-page
   preview), with no warnings or overfull boxes. Small blue and gray-circle
-  covers visually inspected; large and small full-document entry points built.
+  covers visually inspected; large- and small-circle full-document builds passed.
 
 The active build uses relative, case-correct paths, UTF-8 sources, standard TeX
 packages, and TeX-distributed Latin Modern font files. It does not load the legacy
@@ -99,8 +99,8 @@ BibTeX and natbib, with `plain.bst` as the default. The configurator also offers
 certified APA/IEEE implementations. The required `siunitx` interface is version 3 (`\qty`,
 `\qtyrange`, `\unit`).
 The cover additionally uses TikZ (the PGF package); the supplied reference PNG
-is not a build dependency. The optional `main-swapped.tex` entry point shares
-the thesis content and changes only the cover colour settings.
+is not a build dependency. `main.tex` is the single thesis entry point; palettes
+and circle sizes are selected in `thesis-config.tex`.
 The four PDFs in `2.0.0.0_content/figures/h-brs-logo/` are build dependencies
 when `ShowUniversityLogo` is enabled (the default). They contain vector paths
 with outlined lettering, no raster images, and no live fonts. The SVG files
