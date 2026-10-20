@@ -92,7 +92,7 @@ on your computer. Stop it with Ctrl+C. Alternatively, run
 
 | Path | Contents |
 | --- | --- |
-| `main.tex` | Document order and comments explaining each included part |
+| `main.tex` | Single thesis entry point; document order and comments explaining each included part |
 | `1.0.0.0_config/thesis-config.tex` | All editable settings; replaced by the configurator download |
 | `1.0.0.1_front_matter/` | Cover, declaration, acknowledgements, summary and glossary |
 | `2.0.0.0_content/` | Chapter files, directly in this directory |
@@ -113,7 +113,7 @@ The original material remains preserved in
 ## Further instructions
 
 - [Cover guide](6.0.0.0_documentation/COVER.md): palettes, department labels,
-  vector assets, manual settings and optional cover preview entry points.
+  vector assets, manual settings and optional comparison previews.
 - [Build guide](6.0.0.0_documentation/BUILD.md): Overleaf ZIP contents,
   TeXstudio, VS Code, Texmaker, MiKTeX and compiler commands.
 - [Configurator guide](7.0.0.0_configurator/README.md): settings, fonts,

@@ -101,27 +101,20 @@ python3 8.0.0.0_tools/generate_logo.py
 python3 8.0.0.0_tools/test_logo_pdf.py
 ```
 
-## Optional preview entry points
+## Compare cover variants
 
-These convenience files override one cover choice while sharing all content:
+`main.tex` is the single entry point for the thesis. Select the palette and
+circle size in the configurator, download the configuration, and compile that
+same file. You can also change those choices directly in
+`1.0.0.0_config/thesis-config.tex`.
 
-| Entry point | Override |
-| --- | --- |
-| `main-white.tex` | White/cyan palette |
-| `main-swapped.tex` | Cyan/white palette |
-| `main-gray-circles.tex` | Gray circles on white |
-| `main-gray-background.tex` | White circles on gray |
-| `main-large-circles.tex` | Large circles |
-| `main-small-circles.tex` | Small circles |
-
-For example:
+For optional comparison PDFs, run the preview tools from the repository root:
 
 ```sh
-latexmk -pdf -outdir=9.0.0.0_output/cover-white main-white.tex
 latexmk -pdf -outdir=9.0.0.0_output/cover-circle-preview 8.0.0.0_tools/preview-cover-circles.tex
 latexmk -pdf -outdir=9.0.0.0_output/departments 8.0.0.0_tools/preview-departments.tex
 ```
 
-The preview tools build eight size/palette combinations and twenty English
-department/palette combinations respectively with the default English setup.
-Use `main.tex` when checking the exact configurator download.
+The tools build eight size/palette combinations and twenty department/palette
+combinations respectively. Department labels follow the configured language.
+These comparison tools do not change your saved configuration.

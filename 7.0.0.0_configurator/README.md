@@ -93,8 +93,8 @@ User text in the downloaded LaTeX file is escaped literally.
 Compile with `python3 8.0.0.0_tools/build.py`. For Overleaf or TeXstudio, use
 `main.tex` and select the engine in the editor. The helper reads its build
 choices from `thesis-config.tex`; command-line flags override them.
-Full-document cover alternative entry points explicitly override the palette
-or circle size, so use `main.tex` to apply all downloaded settings.
+The thesis has one entry point: `main.tex`. All cover palettes and circle sizes
+are selected through the shared configuration.
 
 ## Preview limits
 

@@ -1,7 +1,7 @@
 # Documentation and screenshots
 
 - [Cover configuration](COVER.md): colours, circle sizes, departments, vectors
-  and optional preview entry points.
+  and optional comparison previews.
 - [Build and editor setup](BUILD.md): local commands, Overleaf and editor setup.
 - [Configurator guide](../7.0.0.0_configurator/README.md): all settings, exports,
   offline use and hosting.
