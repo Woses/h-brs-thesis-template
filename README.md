@@ -103,12 +103,10 @@ on your computer. Stop it with Ctrl+C. Alternatively, run
 | `7.0.0.0_configurator/` | Website source |
 | `8.0.0.0_tools/` | Build, preview and validation helpers |
 | `9.0.0.0_output/` | Generated PDFs and check reports, ignored by Git |
-| `0.0.0.0_resources/` | Original archive and reference material |
+| `0.0.0.0_resources/` | Design guidelines and cover reference material |
 
 Replace the sample chapters and metadata before submission. Turn off template
 notes in the configurator and use your institution's required declaration.
-The original material remains preserved in
-`0.0.0.0_resources/original-template.zip`.
 
 ## Further instructions
 
